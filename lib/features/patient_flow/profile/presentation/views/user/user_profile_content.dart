@@ -5,6 +5,7 @@ import 'package:tabib_app/core/app_services/sokect_io_service.dart';
 import 'package:tabib_app/core/cache_helper/app_local_storage.dart';
 import 'package:tabib_app/core/cache_helper/cached_user_role.dart';
 import 'package:tabib_app/core/routes/routes.dart';
+import 'package:tabib_app/core/utilities/custom_toast.dart';
 import 'package:tabib_app/features/patient_flow/profile/presentation/view_model/patient_profile_state.dart';
 import 'package:tabib_app/features/patient_flow/profile/presentation/view_model/patient_profile_view_model.dart';
 import 'package:tabib_app/features/patient_flow/profile/presentation/widgets/patient_profile_summary_card.dart';
@@ -71,15 +72,20 @@ class UserProfileContent extends StatelessWidget {
               icon: Icons.logout,
               showTrailing: false,
               onTap: () async {
-                await context.read<PatientProfileViewModel>().logout();
-                await AppLocalStorage.clearAllSecuredData();
-                SocketIoService.instance.disconnect();
-                CachedUserRole.uiRole = 'user';
-                if (!context.mounted) {
+                final error = await context
+                    .read<PatientProfileViewModel>()
+                    .logout();
+                if (!context.mounted) return;
+                if (error != null) {
+                  CustomToast.error(context, error);
                   return;
                 }
+                await AppLocalStorage.clearAllSecuredData();
+                SocketIoService.close();
+                CachedUserRole.uiRole = 'user';
+                if (!context.mounted) return;
                 Navigator.of(context).pushNamedAndRemoveUntil(
-                  AppRoutes.welcomeView,
+                  AppRoutes.roleView,
                   (route) => false,
                 );
               },

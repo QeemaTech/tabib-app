@@ -4,12 +4,14 @@ import 'package:tabib_app/core/error_handling/execute_api.dart';
 import 'package:tabib_app/core/error_handling/result.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/data_source/remote_data_source.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/request/login_request.dart';
+import 'package:tabib_app/features/doctor_flow/auth/data/models/request/logout_request.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/request/register_device_request.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/request/register_request.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/request/reset_password_request.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/request/send_otp_request.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/request/verify_otp_request.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/request/verify_reset_code_request.dart';
+import 'package:tabib_app/features/doctor_flow/auth/data/models/response/logout_response.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/response/register_device_response.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/response/register_response.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/response/reset_password_response.dart';
@@ -66,4 +68,8 @@ class DoctorRemoteDataSourceImpl implements DoctorRemoteDataSource {
   Future<Result<DoctorUnregisterDeviceResponse>> unregisterDevice(
     DoctorRegisterDeviceRequest request,
   ) => executeApi(() => apiClient.unregisterDoctorDevice(request));
+
+  @override
+  Future<Result<DoctorLogoutResponse>> logout(DoctorLogoutRequest request) =>
+      executeApi(() => apiClient.logoutDoctor(request));
 }

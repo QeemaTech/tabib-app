@@ -12,6 +12,7 @@ class EndPoint {
   static const String forgotPassword = "/auth/forgot-password";
   static const String verifyResetCode = "/auth/verify-reset-code";
   static const String resetPassword = "/auth/reset-password";
+  static const String logout = "/auth/logout";
   static const String patientHealthProfile = "/patient/health-profile";
   static const String patientMedicalInfo =
       "/patient/health-profile/medical-info";

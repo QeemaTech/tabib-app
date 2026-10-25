@@ -30,6 +30,10 @@ class SocketIoService {
 
   static bool get isInitialized => _instance != null;
 
+  static void close() {
+    _instance?.disconnect();
+  }
+
   VoidCallback? onConnect;
   VoidCallback? onDisconnect;
   void Function(dynamic error)? onError;

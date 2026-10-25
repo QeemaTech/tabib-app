@@ -134,27 +134,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                         const SizedBox(height: 20),
                         Row(
                           children: [
-                            BlocBuilder<PatientAuthViewModel, AuthState>(
-                              builder: (context, state) {
-                                final countryCode = state.countryCode;
-                                return countryCode != null
-                                    ? Container(
-                                        padding: const EdgeInsets.all(16),
-                                        decoration: BoxDecoration(
-                                          color: theme.whiteColor,
-                                          borderRadius: BorderRadius.circular(
-                                            10,
-                                          ),
-                                        ),
-                                        child: Text(
-                                          countryCode,
-                                          style: theme.bold12,
-                                        ),
-                                      )
-                                    : const SizedBox.shrink();
-                              },
-                            ),
-                            const SizedBox(width: 10),
+                          
                             Expanded(
                               child: CustomTextFormField(
                                 validator: AppValidator.phone,

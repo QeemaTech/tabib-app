@@ -8,6 +8,7 @@ class CustomTextFormField extends StatelessWidget {
     required this.hintText,
     this.keyboardType,
     this.suffixWidget,
+    this.suffixIcon,
     this.padding,
     this.validator,
     this.readOnly = false,
@@ -17,12 +18,17 @@ class CustomTextFormField extends StatelessWidget {
     this.onChanged,
     this.maxLines,
     this.obscureText = false,
+    this.textInputAction,
+    this.autofillHints,
+    this.enableSuggestions = true,
+    this.autocorrect = true,
   });
 
   final TextEditingController? controller;
   final String hintText;
   final TextInputType? keyboardType;
   final Widget? suffixWidget;
+  final Widget? suffixIcon;
   final EdgeInsets? padding;
   final String? Function(String?)? validator;
   final bool readOnly;
@@ -32,6 +38,10 @@ class CustomTextFormField extends StatelessWidget {
   final void Function(String)? onChanged;
   final int? maxLines;
   final bool obscureText;
+  final TextInputAction? textInputAction;
+  final Iterable<String>? autofillHints;
+  final bool enableSuggestions;
+  final bool autocorrect;
   @override
   Widget build(BuildContext context) {
     final theme = context.appTheme;
@@ -63,9 +73,14 @@ class CustomTextFormField extends StatelessWidget {
         onChanged: onChanged,
         keyboardType: keyboardType,
         controller: controller,
+        textInputAction: textInputAction,
+        autofillHints: autofillHints,
+        enableSuggestions: enableSuggestions,
+        autocorrect: autocorrect,
         style: theme.regular14,
         decoration: InputDecoration(
           suffix: suffixWidget,
+          suffixIcon: suffixIcon,
           hintText: hintText,
           hintStyle:
               style ?? theme.regular14.copyWith(color: theme.textColor200),
@@ -73,6 +88,8 @@ class CustomTextFormField extends StatelessWidget {
           border: InputBorder.none,
           enabledBorder: InputBorder.none,
           focusedBorder: InputBorder.none,
+          errorBorder: InputBorder.none,
+          focusedErrorBorder: InputBorder.none,
         ),
       ),
     );

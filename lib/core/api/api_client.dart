@@ -5,6 +5,7 @@ import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:tabib_app/core/api/api_constant.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/request/login_request.dart';
+import 'package:tabib_app/features/doctor_flow/auth/data/models/request/logout_request.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/request/reset_password_request.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/request/send_otp_request.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/request/verify_reset_code_request.dart';
@@ -17,6 +18,7 @@ import 'package:tabib_app/features/doctor_flow/auth/data/models/response/doctor_
 import 'package:tabib_app/features/patient_flow/auth/data/models/response/patient_health_profile_response.dart';
 import 'package:tabib_app/features/patient_flow/auth/data/models/response/patient_medical_info_response.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/response/professional_titles_response.dart';
+import 'package:tabib_app/features/doctor_flow/auth/data/models/response/logout_response.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/response/register_device_response.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/response/register_response.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/response/unregister_device_response.dart';
@@ -25,12 +27,14 @@ import 'package:tabib_app/features/doctor_flow/auth/data/models/response/reset_p
 import 'package:tabib_app/features/doctor_flow/auth/data/models/response/verify_otp_response.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/response/verify_reset_code_response.dart';
 import 'package:tabib_app/features/patient_flow/auth/data/models/request/login_request.dart';
+import 'package:tabib_app/features/patient_flow/auth/data/models/request/logout_request.dart';
 import 'package:tabib_app/features/patient_flow/auth/data/models/request/reset_password_request.dart';
 import 'package:tabib_app/features/patient_flow/auth/data/models/request/send_otp_request.dart';
 import 'package:tabib_app/features/patient_flow/auth/data/models/request/verify_reset_code_request.dart';
 import 'package:tabib_app/features/patient_flow/auth/data/models/request/register_device_request.dart';
 import 'package:tabib_app/features/patient_flow/auth/data/models/request/register_request.dart';
 import 'package:tabib_app/features/patient_flow/auth/data/models/request/verify_otp_request.dart';
+import 'package:tabib_app/features/patient_flow/auth/data/models/response/logout_response.dart';
 import 'package:tabib_app/features/patient_flow/auth/data/models/response/register_device_response.dart';
 import 'package:tabib_app/features/patient_flow/auth/data/models/response/register_response.dart';
 import 'package:tabib_app/features/patient_flow/auth/data/models/response/unregister_device_response.dart';
@@ -193,6 +197,16 @@ abstract class ApiClient {
   @DELETE(EndPoint.registerDevice)
   Future<PatientUnregisterDeviceResponse> unregisterPatientDevice(
     @Body() PatientRegisterDeviceRequest request,
+  );
+
+  @POST(EndPoint.logout)
+  Future<DoctorLogoutResponse> logoutDoctor(
+    @Body() DoctorLogoutRequest request,
+  );
+
+  @POST(EndPoint.logout)
+  Future<PatientLogoutResponse> logoutPatient(
+    @Body() PatientLogoutRequest request,
   );
 
   @MultiPart()

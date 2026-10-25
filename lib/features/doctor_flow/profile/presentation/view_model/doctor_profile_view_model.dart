@@ -28,9 +28,7 @@ class DoctorProfileViewModel extends Cubit<DoctorProfileState> {
         emit(state.copyWith(profileState: BaseState.loaded(result.data)));
       case Failure<DoctorProfileEntity>():
         emit(
-          state.copyWith(
-            profileState: BaseState.error(result.errorMessage),
-          ),
+          state.copyWith(profileState: BaseState.error(result.errorMessage)),
         );
     }
   }
@@ -39,10 +37,15 @@ class DoctorProfileViewModel extends Cubit<DoctorProfileState> {
 
   Future<void> refreshProfile() => loadProfile(showLoading: false);
 
-  Future<void> logout() async {
-    await authRepo.unregisterDevice();
-    if (SocketIoService.isInitialized) {
-      SocketIoService.instance.disconnect();
+  Future<String?> logout() async {
+    final result = await authRepo.logout();
+    switch (result) {
+      case Success():
+        await authRepo.unregisterDevice();
+        SocketIoService.close();
+        return null;
+      case Failure(:final errorMessage):
+        return errorMessage;
     }
   }
 }

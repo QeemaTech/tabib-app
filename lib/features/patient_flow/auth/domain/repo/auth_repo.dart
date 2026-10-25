@@ -5,6 +5,7 @@ import 'package:tabib_app/features/patient_flow/auth/data/models/request/reset_p
 import 'package:tabib_app/features/patient_flow/auth/data/models/request/send_otp_request.dart';
 import 'package:tabib_app/features/patient_flow/auth/data/models/request/verify_otp_request.dart';
 import 'package:tabib_app/features/patient_flow/auth/data/models/request/verify_reset_code_request.dart';
+import 'package:tabib_app/features/patient_flow/auth/data/models/response/logout_response.dart';
 import 'package:tabib_app/features/patient_flow/auth/data/models/response/register_device_response.dart';
 import 'package:tabib_app/features/patient_flow/auth/data/models/response/register_response.dart';
 import 'package:tabib_app/features/patient_flow/auth/data/models/response/reset_password_response.dart';
@@ -42,4 +43,6 @@ abstract interface class PatientAuthRepo {
   Future<Result<PatientRegisterDeviceResponse>> registerDevice();
 
   Future<Result<PatientUnregisterDeviceResponse>> unregisterDevice();
+
+  Future<Result<PatientLogoutResponse>> logout();
 }

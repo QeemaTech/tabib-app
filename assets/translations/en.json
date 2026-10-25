@@ -11,6 +11,10 @@
       "enterPassword": "Enter your password",
       "forgotPassword": "Forgot password?"
     },
+    "passwordField": {
+      "show": "Show password",
+      "hide": "Hide password"
+    },
     "welcome": {
       "title": "Your medical care... starts here",
       "description": "Book a medical consultation online with trusted doctors in various specialties.",

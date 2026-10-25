@@ -11,6 +11,10 @@
       "enterPassword": "Geli erayga sirta",
       "forgotPassword": "Ma ilowday erayga sirta?"
     },
+    "passwordField": {
+      "show": "Muuji erayga sirta",
+      "hide": "Qari erayga sirta"
+    },
     "welcome": {
       "title": "Daryeelkaaga caafimaad... halkan ayuu ka bilaabmaa",
       "description": "Ballan la-tashi caafimaad online ka qabso dhakhaatiir la aaminay oo takhasusyo kala duwan leh.",

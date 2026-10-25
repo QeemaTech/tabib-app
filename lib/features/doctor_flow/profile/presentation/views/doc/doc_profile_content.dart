@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tabib_app/core/app_services/sokect_io_service.dart';
 import 'package:tabib_app/core/cache_helper/app_local_storage.dart';
+import 'package:tabib_app/core/cache_helper/cached_user_role.dart';
 import 'package:tabib_app/core/extension/app_extension.dart';
 import 'package:tabib_app/core/routes/routes.dart';
+import 'package:tabib_app/core/utilities/custom_toast.dart';
 import 'package:tabib_app/features/doctor_flow/profile/presentation/view_model/doctor_profile_state.dart';
 import 'package:tabib_app/features/doctor_flow/profile/presentation/view_model/doctor_profile_view_model.dart';
 import 'package:tabib_app/features/doctor_flow/profile/presentation/widgets/doc_profile_header.dart';
@@ -87,15 +89,20 @@ class DocProfileContent extends StatelessWidget {
           icon: Icons.logout,
           showTrailing: false,
           onTap: () async {
-            await context.read<DoctorProfileViewModel>().logout();
-            await AppLocalStorage.clearAllSecuredData();
-            SocketIoService.instance.disconnect();
-            if (context.mounted) {
-              Navigator.of(context).pushNamedAndRemoveUntil(
-                AppRoutes.loginView,
-                (route) => false,
-              );
+            final error = await context.read<DoctorProfileViewModel>().logout();
+            if (!context.mounted) return;
+            if (error != null) {
+              CustomToast.error(context, error);
+              return;
             }
+            await AppLocalStorage.clearAllSecuredData();
+            SocketIoService.close();
+            CachedUserRole.uiRole = 'user';
+            if (!context.mounted) return;
+            Navigator.of(context).pushNamedAndRemoveUntil(
+              AppRoutes.roleView,
+              (route) => false,
+            );
           },
         ),
         const SizedBox(height: 24),
