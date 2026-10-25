@@ -3,4 +3,5 @@ import 'package:tabib_app/features/doctor_flow/profile/domain/entities/doctor_pr
 
 abstract interface class DoctorProfileRepo {
   Future<Result<DoctorProfileEntity>> getDoctorProfile();
+  Future<Result<DoctorProfileEntity>> uploadAvatar(String filePath);
 }

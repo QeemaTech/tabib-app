@@ -529,7 +529,14 @@
       "account": "الحساب",
       "fees": "الرسوم",
       "personalInfoSubtitle": "الاسم وبيانات التواصل",
-      "completeProfileSubtitle": "التخصص والعيادة والمستندات"
+      "completeProfileSubtitle": "التخصص والعيادة والمستندات",
+      "changePhoto": "تغيير الصورة الشخصية",
+      "avatarSuccess": "تم تحديث الصورة الشخصية بنجاح",
+      "rejectionReason": "سبب الرفض",
+      "bioAr": "النبذة التعريفية (بالعربية)",
+      "bioEn": "النبذة التعريفية (بالإنجليزية)",
+      "contactInfo": "بيانات التواصل",
+      "professionalInfo": "البيانات المهنية"
     }
   },
   "notifications": {

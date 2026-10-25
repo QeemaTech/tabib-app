@@ -529,7 +529,14 @@
       "account": "Account",
       "fees": "Fees",
       "personalInfoSubtitle": "Name, contact, and credentials",
-      "completeProfileSubtitle": "Specialty, clinic, and documents"
+      "completeProfileSubtitle": "Specialty, clinic, and documents",
+      "changePhoto": "Change profile picture",
+      "avatarSuccess": "Profile picture updated successfully",
+      "rejectionReason": "Rejection reason",
+      "bioAr": "Bio (Arabic)",
+      "bioEn": "Bio (English)",
+      "contactInfo": "Contact Information",
+      "professionalInfo": "Professional Information"
     }
   },
   "notifications": {

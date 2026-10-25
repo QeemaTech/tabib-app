@@ -12,11 +12,15 @@ import 'package:tabib_app/features/doctor_flow/profile/presentation/widgets/star
 class DocProfileHeader extends StatelessWidget {
   final DoctorProfileEntity? profile;
   final bool isLoading;
+  final bool isAvatarUploading;
+  final VoidCallback? onPickAvatar;
 
   const DocProfileHeader({
     super.key,
     this.profile,
     this.isLoading = false,
+    this.isAvatarUploading = false,
+    this.onPickAvatar,
   });
 
   @override
@@ -69,20 +73,86 @@ class DocProfileHeader extends StatelessWidget {
                 ),
                 Positioned(
                   bottom: -44,
-                  child: Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: theme.whiteColor,
-                      shape: BoxShape.circle,
-                    ),
-                    child: CustomImageView(
-                      imagePath: profile != null && profile!.hasAvatar
-                          ? profile!.avatarUrl
-                          : AssetsManager.doctor,
-                      height: 88,
-                      width: 88,
-                      fit: BoxFit.cover,
-                      radius: BorderRadius.circular(44),
+                  child: InkWell(
+                    onTap: isAvatarUploading ? null : onPickAvatar,
+                    borderRadius: BorderRadius.circular(44),
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      alignment: AlignmentDirectional.bottomEnd,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            color: theme.whiteColor,
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: theme.blackColor.withValues(alpha: 0.08),
+                                blurRadius: 10,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              CustomImageView(
+                                imagePath: profile != null && profile!.hasAvatar
+                                    ? profile!.avatarUrl
+                                    : AssetsManager.doctor,
+                                height: 88,
+                                width: 88,
+                                fit: BoxFit.cover,
+                                radius: BorderRadius.circular(44),
+                              ),
+                              if (isAvatarUploading)
+                                Container(
+                                  height: 88,
+                                  width: 88,
+                                  decoration: BoxDecoration(
+                                    color: theme.blackColor.withValues(alpha: 0.45),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Center(
+                                    child: SizedBox(
+                                      height: 24,
+                                      width: 24,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2.5,
+                                        color: theme.whiteColor,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                        if (onPickAvatar != null && !isAvatarUploading)
+                          Container(
+                            height: 28,
+                            width: 28,
+                            decoration: BoxDecoration(
+                              color: theme.primaryColor,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: theme.whiteColor,
+                                width: 2,
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: theme.blackColor.withValues(alpha: 0.15),
+                                  blurRadius: 4,
+                                  offset: const Offset(0, 2),
+                                ),
+                              ],
+                            ),
+                            child: Icon(
+                              Icons.camera_alt,
+                              size: 15,
+                              color: theme.whiteColor,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                 ),
@@ -105,7 +175,10 @@ class DocProfileHeader extends StatelessWidget {
                     Text(
                       title,
                       textAlign: TextAlign.center,
-                      style: theme.regular14.copyWith(color: theme.textColor300),
+                      style: theme.regular14.copyWith(
+                        color: theme.primaryColor,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ],
                   if (specialty.isNotEmpty ||
@@ -157,11 +230,48 @@ class DocProfileHeader extends StatelessWidget {
                     DoctorProfileStatusPill(status: status),
                   ],
                   if (rejection.isNotEmpty && profile?.isVerified != true) ...[
-                    const SizedBox(height: 8),
-                    Text(
-                      rejection,
-                      textAlign: TextAlign.center,
-                      style: theme.regular12.copyWith(color: theme.textColor300),
+                    const SizedBox(height: 12),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: theme.textColor600.withValues(alpha: 0.06),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: theme.textColor600.withValues(alpha: 0.2),
+                        ),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            Icons.info_outline,
+                            size: 18,
+                            color: theme.textColor600,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'profile.doctor.rejectionReason'.tr(),
+                                  style: theme.bold12.copyWith(
+                                    color: theme.textColor600,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  rejection,
+                                  style: theme.regular12.copyWith(
+                                    color: theme.textColor300,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ],

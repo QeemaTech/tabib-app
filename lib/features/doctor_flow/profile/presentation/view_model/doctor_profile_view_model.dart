@@ -37,6 +37,32 @@ class DoctorProfileViewModel extends Cubit<DoctorProfileState> {
 
   Future<void> refreshProfile() => loadProfile(showLoading: false);
 
+  Future<void> updateAvatar(String filePath) async {
+    emit(state.copyWith(avatarState: BaseState.loading()));
+    final result = await doctorProfileRepo.uploadAvatar(filePath);
+    switch (result) {
+      case Success<DoctorProfileEntity>():
+        emit(
+          state.copyWith(
+            avatarState: BaseState.loaded(result.data),
+            profileState: BaseState.loaded(result.data),
+          ),
+        );
+      case Failure<DoctorProfileEntity>():
+        emit(
+          state.copyWith(avatarState: BaseState.error(result.errorMessage)),
+        );
+    }
+  }
+
+  void resetAvatarState() {
+    emit(
+      state.copyWith(
+        avatarState: const BaseState(requestState: RequestState.init),
+      ),
+    );
+  }
+
   Future<String?> logout() async {
     final result = await authRepo.logout();
     switch (result) {

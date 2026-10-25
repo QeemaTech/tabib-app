@@ -529,7 +529,14 @@
       "account": "Akoonka",
       "fees": "Khidmadaha",
       "personalInfoSubtitle": "Magac, xiriir, iyo shahaadooyin",
-      "completeProfileSubtitle": "Takhasus, klinig, iyo dukumentiyo"
+      "completeProfileSubtitle": "Takhasus, klinig, iyo dukumentiyo",
+      "changePhoto": "Beddel sawirka profile-ka",
+      "avatarSuccess": "Sawirka profile-ka si guul leh ayaa loo cusboonaysiiyay",
+      "rejectionReason": "Sababta loo diiday",
+      "bioAr": "Taariikh nololeed (Carabi)",
+      "bioEn": "Taariikh nololeed (Ingiriis)",
+      "contactInfo": "Macluumaadka Xiriirka",
+      "professionalInfo": "Macluumaadka Xirfadeed"
     }
   },
   "notifications": {

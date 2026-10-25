@@ -65,6 +65,7 @@ class EndPoint {
   static const String patientProfile = "/patient/profile";
   static const String patientProfileAvatar = "/patient/profile/avatar";
   static const String doctorProfile = "/doctor/profile";
+  static const String doctorProfileAvatar = "/doctor/profile/avatar";
   static const String specialties = "/specialties";
   static const String doctorProfessionalTitles =
       "/doctor/onboarding/professional-titles";

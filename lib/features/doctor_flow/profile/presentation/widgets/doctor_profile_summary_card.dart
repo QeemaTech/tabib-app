@@ -21,6 +21,16 @@ class DoctorProfileSummaryCard extends StatelessWidget {
     final clinic = profile.clinic;
     final bio = profile.localizedBio(languageCode).trim();
     final rows = <({String label, String value})>[
+      if (profile.phone.trim().isNotEmpty)
+        (
+          label: 'profile.personal.phone'.tr(),
+          value: profile.phone.trim(),
+        ),
+      if (profile.email.trim().isNotEmpty)
+        (
+          label: 'profile.personal.email'.tr(),
+          value: profile.email.trim(),
+        ),
       if (specialties.isNotEmpty)
         (
           label: 'profile.doctor.specialties'.tr(),

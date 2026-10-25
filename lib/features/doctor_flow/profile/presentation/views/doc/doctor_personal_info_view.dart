@@ -2,8 +2,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+import 'package:tabib_app/core/app_services/image_picker_services.dart';
 import 'package:tabib_app/core/di/di.dart';
 import 'package:tabib_app/core/extension/app_extension.dart';
+import 'package:tabib_app/core/utilities/custom_toast.dart';
 import 'package:tabib_app/features/doctor_flow/profile/domain/entities/doctor_profile_entity.dart';
 import 'package:tabib_app/features/doctor_flow/profile/presentation/view_model/doctor_profile_state.dart';
 import 'package:tabib_app/features/doctor_flow/profile/presentation/view_model/doctor_profile_view_model.dart';
@@ -28,34 +30,51 @@ class _DoctorPersonalInfoBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.appTheme;
-    return Scaffold(
-      backgroundColor: theme.backgroundColor,
-      appBar: AppBar(
-        backgroundColor: theme.whiteColor,
-        elevation: 0,
-        centerTitle: true,
-        title: Text(
-          'profile.personalInfo'.tr(),
-          style: theme.bold18.copyWith(color: theme.textColor600),
-        ),
-      ),
-      body: BlocBuilder<DoctorProfileViewModel, DoctorProfileState>(
-        buildWhen: (previous, current) =>
-            previous.profileState != current.profileState,
-        builder: (context, state) {
-          final profileState = state.profileState;
-          if (profileState.isLoading || profileState.isInitial) {
-            return const _DoctorPersonalInfoLoadingWidget();
-          }
-          if (profileState.isError) {
-            return _DoctorPersonalInfoErrorWidget(
-              message: profileState.errorMessage ?? '',
-            );
-          }
-          return _DoctorPersonalInfoSuccessWidget(
-            profile: profileState.data!,
+    return BlocListener<DoctorProfileViewModel, DoctorProfileState>(
+      listenWhen: (previous, current) =>
+          previous.avatarState != current.avatarState,
+      listener: (context, state) {
+        final avatarState = state.avatarState;
+        if (avatarState.isLoaded) {
+          CustomToast.success(context, 'profile.doctor.avatarSuccess'.tr());
+          context.read<DoctorProfileViewModel>().resetAvatarState();
+        } else if (avatarState.isError) {
+          CustomToast.error(
+            context,
+            avatarState.errorMessage ?? 'errors.unknown'.tr(),
           );
-        },
+          context.read<DoctorProfileViewModel>().resetAvatarState();
+        }
+      },
+      child: Scaffold(
+        backgroundColor: theme.backgroundColor,
+        appBar: AppBar(
+          backgroundColor: theme.whiteColor,
+          elevation: 0,
+          centerTitle: true,
+          title: Text(
+            'profile.personalInfo'.tr(),
+            style: theme.bold18.copyWith(color: theme.textColor600),
+          ),
+        ),
+        body: BlocBuilder<DoctorProfileViewModel, DoctorProfileState>(
+          buildWhen: (previous, current) =>
+              previous.profileState != current.profileState,
+          builder: (context, state) {
+            final profileState = state.profileState;
+            if (profileState.isLoading || profileState.isInitial) {
+              return const _DoctorPersonalInfoLoadingWidget();
+            }
+            if (profileState.isError) {
+              return _DoctorPersonalInfoErrorWidget(
+                message: profileState.errorMessage ?? '',
+              );
+            }
+            return _DoctorPersonalInfoSuccessWidget(
+              profile: profileState.data!,
+            );
+          },
+        ),
       ),
     );
   }
@@ -142,6 +161,10 @@ class _DoctorPersonalInfoSuccessWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.appTheme;
+    final isAvatarUploading = context.select<DoctorProfileViewModel, bool>(
+      (vm) => vm.state.avatarState.isLoading,
+    );
+
     return RefreshIndicator(
       color: theme.primaryColor,
       onRefresh: () => context.read<DoctorProfileViewModel>().refreshProfile(),
@@ -149,7 +172,15 @@ class _DoctorPersonalInfoSuccessWidget extends StatelessWidget {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(16),
         children: [
-          DoctorProfileHeaderCard(profile: profile),
+          DoctorProfileHeaderCard(
+            profile: profile,
+            isAvatarUploading: isAvatarUploading,
+            onPickAvatar: () async {
+              final file = await getIt<ImagePickerServices>().pickImage();
+              if (!context.mounted || file == null) return;
+              context.read<DoctorProfileViewModel>().updateAvatar(file.path);
+            },
+          ),
           const SizedBox(height: 16),
           DoctorPersonalDetailsCard(profile: profile),
         ],

@@ -15,6 +15,18 @@ class DoctorProfileRepoImpl implements DoctorProfileRepo {
   @override
   Future<Result<DoctorProfileEntity>> getDoctorProfile() async {
     final response = await dataSource.getDoctorProfile();
+    return _mapResponse(response);
+  }
+
+  @override
+  Future<Result<DoctorProfileEntity>> uploadAvatar(String filePath) async {
+    final response = await dataSource.uploadAvatar(filePath);
+    return _mapResponse(response);
+  }
+
+  Result<DoctorProfileEntity> _mapResponse(
+    Result<DoctorProfileResponse> response,
+  ) {
     switch (response) {
       case Success<DoctorProfileResponse>():
         final data = response.data.data;

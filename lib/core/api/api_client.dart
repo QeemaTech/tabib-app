@@ -439,6 +439,12 @@ abstract class ApiClient {
   @GET(EndPoint.doctorProfile)
   Future<DoctorProfileResponse> getDoctorProfile();
 
+  @MultiPart()
+  @POST(EndPoint.doctorProfileAvatar)
+  Future<DoctorProfileResponse> updateDoctorProfileAvatar({
+    @Part(name: 'avatar') required MultipartFile avatar,
+  });
+
   @GET(EndPoint.specialties)
   Future<DoctorSpecialtiesResponse> getDoctorSpecialties({
     @Query('parentId') String? parentId,

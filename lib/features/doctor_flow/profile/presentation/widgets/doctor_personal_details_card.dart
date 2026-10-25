@@ -13,88 +13,175 @@ class DoctorPersonalDetailsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = context.appTheme;
     final lang = context.locale.languageCode;
-    final subSpecialties = profile.subSpecialties
-        .map((e) => e.localizedName(lang))
-        .where((e) => e.isNotEmpty)
-        .join(', ');
-    final clinic = profile.clinic;
-    final bio = profile.localizedBio(lang);
+    final rejection = profile.rejectionReason?.trim() ?? '';
 
+    return Column(
+      children: [
+        // Contact Information Card
+        _buildCard(
+          theme: theme,
+          title: 'profile.doctor.contactInfo'.tr(),
+          icon: Icons.person_outline,
+          children: [
+            PatientProfileDetailRow(
+              label: 'profile.personal.fullNameAr'.tr(),
+              value: profile.fullNameAr,
+            ),
+            PatientProfileDetailRow(
+              label: 'profile.personal.fullNameEn'.tr(),
+              value: profile.fullNameEn,
+            ),
+            PatientProfileDetailRow(
+              label: 'profile.personal.phone'.tr(),
+              value: profile.phone,
+            ),
+            PatientProfileDetailRow(
+              label: 'profile.personal.email'.tr(),
+              value: profile.email,
+              showDivider: false,
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+
+        // Professional Credentials Card
+        _buildCard(
+          theme: theme,
+          title: 'profile.doctor.professionalInfo'.tr(),
+          icon: Icons.badge_outlined,
+          children: [
+            PatientProfileDetailRow(
+              label: 'profile.doctor.professionalTitle'.tr(),
+              value: profile.localizedTitle(lang),
+            ),
+            PatientProfileDetailRow(
+              label: 'profile.doctor.experienceYears'.tr(),
+              value: profile.experienceYears > 0
+                  ? '${profile.experienceYears} ${'profile.years'.tr()}'
+                  : '',
+            ),
+            PatientProfileDetailRow(
+              label: 'profile.doctor.verificationStatus'.tr(),
+              value: _verificationLabel(profile.verificationStatus),
+              showDivider: false,
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+
+        // Biography Card
+        if (profile.bioAr.trim().isNotEmpty ||
+            profile.bioEn.trim().isNotEmpty) ...[
+          _buildCard(
+            theme: theme,
+            title: 'profile.doctor.bio'.tr(),
+            icon: Icons.description_outlined,
+            children: [
+              if (profile.bioAr.trim().isNotEmpty)
+                PatientProfileDetailRow(
+                  label: 'profile.doctor.bioAr'.tr(),
+                  value: profile.bioAr.trim(),
+                  showDivider: profile.bioEn.trim().isNotEmpty,
+                ),
+              if (profile.bioEn.trim().isNotEmpty)
+                PatientProfileDetailRow(
+                  label: 'profile.doctor.bioEn'.tr(),
+                  value: profile.bioEn.trim(),
+                  showDivider: false,
+                ),
+            ],
+          ),
+          const SizedBox(height: 16),
+        ],
+
+        // Rejection Reason Card (if rejected)
+        if (rejection.isNotEmpty) ...[
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: theme.textColor600.withValues(alpha: 0.06),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: theme.textColor600.withValues(alpha: 0.25),
+              ),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.warning_amber_rounded,
+                    size: 22, color: theme.textColor600),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'profile.doctor.rejectionReason'.tr(),
+                        style: theme.regular14.copyWith(
+                          color: theme.textColor600,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        rejection,
+                        style:
+                            theme.regular14.copyWith(color: theme.textColor300),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildCard({
+    required dynamic theme,
+    required String title,
+    required IconData icon,
+    required List<Widget> children,
+  }) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: theme.whiteColor,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: theme.textColor100.withValues(alpha: 0.4)),
+        boxShadow: [
+          BoxShadow(
+            color: theme.blackColor.withValues(alpha: 0.03),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
+          ),
+        ],
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          PatientProfileDetailRow(
-            label: 'profile.personal.fullNameAr'.tr(),
-            value: profile.fullNameAr,
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Row(
+              children: [
+                Icon(icon, size: 18, color: theme.primaryColor),
+                const SizedBox(width: 8),
+                Text(
+                  title,
+                  style: theme.regular14.copyWith(
+                    color: theme.textColor600,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
           ),
-          PatientProfileDetailRow(
-            label: 'profile.personal.fullNameEn'.tr(),
-            value: profile.fullNameEn,
-          ),
-          PatientProfileDetailRow(
-            label: 'profile.personal.phone'.tr(),
-            value: profile.phone,
-          ),
-          PatientProfileDetailRow(
-            label: 'profile.personal.email'.tr(),
-            value: profile.email,
-          ),
-          PatientProfileDetailRow(
-            label: 'profile.doctor.professionalTitle'.tr(),
-            value: profile.localizedTitle(lang),
-          ),
-          PatientProfileDetailRow(
-            label: 'profile.doctor.mainSpecialty'.tr(),
-            value: profile.mainSpecialty?.localizedName(lang) ?? '',
-          ),
-          PatientProfileDetailRow(
-            label: 'profile.doctor.subSpecialties'.tr(),
-            value: subSpecialties,
-          ),
-          PatientProfileDetailRow(
-            label: 'profile.doctor.experienceYears'.tr(),
-            value: profile.experienceYears > 0
-                ? '${profile.experienceYears} ${'profile.years'.tr()}'
-                : '',
-          ),
-          PatientProfileDetailRow(
-            label: 'profile.doctor.consultationFee'.tr(),
-            value: profile.consultationFee > 0
-                ? '${profile.consultationFee} ${'common.currency'.tr()}'
-                : '',
-          ),
-          PatientProfileDetailRow(
-            label: 'profile.doctor.verificationStatus'.tr(),
-            value: _verificationLabel(profile.verificationStatus),
-          ),
-          PatientProfileDetailRow(
-            label: 'profile.doctor.rating'.tr(),
-            value: profile.ratingCount > 0
-                ? '${profile.ratingAvg.toStringAsFixed(1)} (${profile.ratingCount})'
-                : profile.ratingAvg > 0
-                    ? profile.ratingAvg.toStringAsFixed(1)
-                    : '',
-          ),
-          PatientProfileDetailRow(
-            label: 'profile.doctor.clinic'.tr(),
-            value: clinic?.nameAr ?? '',
-          ),
-          PatientProfileDetailRow(
-            label: 'profile.doctor.clinicAddress'.tr(),
-            value: clinic?.addressAr ?? '',
-          ),
-          PatientProfileDetailRow(
-            label: 'profile.doctor.bio'.tr(),
-            value: bio,
-            showDivider: false,
-          ),
+          const Divider(height: 12),
+          ...children,
         ],
       ),
     );

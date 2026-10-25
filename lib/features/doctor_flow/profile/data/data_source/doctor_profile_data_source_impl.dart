@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tabib_app/core/api/api_client.dart';
 import 'package:tabib_app/core/error_handling/execute_api.dart';
@@ -14,5 +15,13 @@ class DoctorProfileDataSourceImpl implements DoctorProfileDataSource {
   @override
   Future<Result<DoctorProfileResponse>> getDoctorProfile() {
     return executeApi(() => apiClient.getDoctorProfile());
+  }
+
+  @override
+  Future<Result<DoctorProfileResponse>> uploadAvatar(String filePath) {
+    return executeApi(() async {
+      final avatar = await MultipartFile.fromFile(filePath);
+      return apiClient.updateDoctorProfileAvatar(avatar: avatar);
+    });
   }
 }

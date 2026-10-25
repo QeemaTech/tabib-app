@@ -3,4 +3,5 @@ import 'package:tabib_app/features/doctor_flow/profile/data/models/response/doct
 
 abstract interface class DoctorProfileDataSource {
   Future<Result<DoctorProfileResponse>> getDoctorProfile();
+  Future<Result<DoctorProfileResponse>> uploadAvatar(String filePath);
 }
