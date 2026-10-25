@@ -189,14 +189,13 @@ abstract class ApiClient {
     @Body() PatientRegisterDeviceRequest request,
   );
 
-  @DELETE(EndPoint.registerDevice)
+  @DELETE(EndPoint.unregisterDevice)
   Future<DoctorUnregisterDeviceResponse> unregisterDoctorDevice(
-    @Body() DoctorRegisterDeviceRequest request,
   );
 
-  @DELETE(EndPoint.registerDevice)
+  @DELETE(EndPoint.unregisterDevice)
   Future<PatientUnregisterDeviceResponse> unregisterPatientDevice(
-    @Body() PatientRegisterDeviceRequest request,
+  
   );
 
   @POST(EndPoint.logout)

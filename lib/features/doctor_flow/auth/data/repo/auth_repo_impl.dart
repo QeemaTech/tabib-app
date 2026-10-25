@@ -72,11 +72,8 @@ class DoctorAuthRepoImpl implements DoctorAuthRepo {
 
   @override
   Future<Result<DoctorUnregisterDeviceResponse>> unregisterDevice() async {
-    final request = await _deviceRequest();
-    if (request == null) {
-      return Success(DoctorUnregisterDeviceResponse(success: true));
-    }
-    return remoteDataSource.unregisterDevice(request);
+  
+    return remoteDataSource.unregisterDevice();
   }
 
   @override

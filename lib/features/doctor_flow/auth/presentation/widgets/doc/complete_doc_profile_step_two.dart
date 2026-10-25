@@ -2,10 +2,13 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:tabib_app/core/app_services/sokect_io_service.dart';
+import 'package:tabib_app/core/cache_helper/app_local_storage.dart';
 import 'package:tabib_app/core/cache_helper/cached_user_role.dart';
 import 'package:tabib_app/core/extension/app_extension.dart';
 import 'package:tabib_app/core/routes/routes.dart';
 import 'package:tabib_app/core/utilities/custom_toast.dart';
+import 'package:tabib_app/features/doctor_flow/auth/presentation/view_model/auth_constants.dart';
 import 'package:tabib_app/features/doctor_flow/auth/presentation/view_model/doc/complete_doc_profile_cubit.dart';
 import 'package:tabib_app/features/doctor_flow/auth/presentation/view_model/doc/complete_doc_profile_state.dart';
 import 'package:tabib_app/features/doctor_flow/auth/presentation/widgets/doc/doctor_documents_submit_button.dart';
@@ -13,15 +16,6 @@ import 'package:tabib_app/features/doctor_flow/auth/presentation/widgets/uploads
 
 class CompleteDocProfileStepTwo extends StatelessWidget {
   const CompleteDocProfileStepTwo({super.key});
-
-  void _goToHome(BuildContext context) {
-    CachedUserRole.uiRole = 'doctor';
-    Navigator.of(context).pushNamedAndRemoveUntil(
-      AppRoutes.mainLayoutView,
-      (route) => false,
-      arguments: 'doctor',
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +25,7 @@ class CompleteDocProfileStepTwo extends StatelessWidget {
           previous.submitDocumentsState != current.submitDocumentsState,
       listener: (context, state) {
         if (state.submitDocumentsState.isLoaded) {
-          _goToHome(context);
+          openDoctorLoginAfterOnboarding(context);
         } else if (state.submitDocumentsState.isError) {
           CustomToast.error(
             context,
@@ -156,4 +150,16 @@ class _DocumentUploadField extends StatelessWidget {
       ],
     );
   }
+}
+
+Future<void> openDoctorLoginAfterOnboarding(BuildContext context) async {
+  await AppLocalStorage.clearAllSecuredData();
+  SocketIoService.close();
+  CachedUserRole.uiRole = 'user';
+  if (!context.mounted) return;
+  Navigator.of(context).pushNamedAndRemoveUntil(
+    AppRoutes.loginView,
+    (route) => false,
+    arguments: {'mode': AuthMode.login, 'role': 'doctor'},
+  );
 }

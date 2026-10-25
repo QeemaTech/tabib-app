@@ -71,13 +71,8 @@ class PatientAuthRepoImpl implements PatientAuthRepo {
   }
 
   @override
-  Future<Result<PatientUnregisterDeviceResponse>> unregisterDevice() async {
-    final request = await _deviceRequest();
-    if (request == null) {
-      return Success(PatientUnregisterDeviceResponse(success: true));
-    }
-    return remoteDataSource.unregisterDevice(request);
-  }
+  Future<Result<PatientUnregisterDeviceResponse>> unregisterDevice() =>
+      remoteDataSource.unregisterDevice();
 
   @override
   Future<Result<PatientLogoutResponse>> logout() async {

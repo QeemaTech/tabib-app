@@ -66,8 +66,8 @@ class PatientRemoteDataSourceImpl implements PatientRemoteDataSource {
 
   @override
   Future<Result<PatientUnregisterDeviceResponse>> unregisterDevice(
-    PatientRegisterDeviceRequest request,
-  ) => executeApi(() => apiClient.unregisterPatientDevice(request));
+   
+  ) => executeApi(() => apiClient.unregisterPatientDevice());
 
   @override
   Future<Result<PatientLogoutResponse>> logout(PatientLogoutRequest request) =>

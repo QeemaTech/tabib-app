@@ -67,21 +67,6 @@ class DocProfileContent extends StatelessWidget {
           },
         ),
         const SizedBox(height: 12),
-        ProfileMenuItem(
-          title: 'profile.doctor.completeProfile'.tr(),
-          subtitle: 'profile.doctor.completeProfileSubtitle'.tr(),
-          icon: Icons.assignment_ind_outlined,
-          onTap: () async {
-            await Navigator.of(context).pushNamed(
-              AppRoutes.completeProfileView,
-              arguments: 'doctor',
-            );
-            if (context.mounted) {
-              context.read<DoctorProfileViewModel>().refreshProfile();
-            }
-          },
-        ),
-        const SizedBox(height: 12),
         const ProfileLanguageSection(),
         const SizedBox(height: 12),
         ProfileMenuItem(

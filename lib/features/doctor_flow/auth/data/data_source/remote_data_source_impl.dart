@@ -66,8 +66,8 @@ class DoctorRemoteDataSourceImpl implements DoctorRemoteDataSource {
 
   @override
   Future<Result<DoctorUnregisterDeviceResponse>> unregisterDevice(
-    DoctorRegisterDeviceRequest request,
-  ) => executeApi(() => apiClient.unregisterDoctorDevice(request));
+   
+  ) => executeApi(() => apiClient.unregisterDoctorDevice());
 
   @override
   Future<Result<DoctorLogoutResponse>> logout(DoctorLogoutRequest request) =>

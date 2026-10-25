@@ -36,9 +36,11 @@ class Routes {
     }
   }
 
+  static const _roleArguments = {'doctor', 'doc', 'user'};
+
   static String _roleFrom(RouteSettings settings) {
     final args = settings.arguments;
-    if (args is String && args.isNotEmpty) return args;
+    if (args is String && _roleArguments.contains(args)) return args;
     if (args is Map) {
       final role = args['role'] as String?;
       if (role != null && role.isNotEmpty) return role;

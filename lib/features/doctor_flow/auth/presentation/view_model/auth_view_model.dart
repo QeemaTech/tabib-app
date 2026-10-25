@@ -157,6 +157,9 @@ class DoctorAuthViewModel extends Cubit<AuthState> {
     final result = await authRepo.verifyOtp(request);
     switch (result) {
       case Success<DoctorVerifyOtpResponse>():
+        if (state.authMode == AuthMode.signup) {
+          await _persistSession(result.data);
+        }
         emit(state.copyWith(verifyOtpModel: BaseState.loaded(result.data)));
       case Failure<DoctorVerifyOtpResponse>():
         emit(

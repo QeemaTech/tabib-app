@@ -45,7 +45,7 @@ abstract interface class DoctorRemoteDataSource {
   );
 
   Future<Result<DoctorUnregisterDeviceResponse>> unregisterDevice(
-    DoctorRegisterDeviceRequest request,
+ 
   );
 
   Future<Result<DoctorLogoutResponse>> logout(DoctorLogoutRequest request);

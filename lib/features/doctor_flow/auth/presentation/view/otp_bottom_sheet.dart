@@ -137,17 +137,17 @@ class _OtpBottomSheetState extends State<OtpBottomSheet> {
   }
 
   void _onAccountVerified(BuildContext context, AuthState state) {
-    CustomToast.success(context, 'auth.otp.verifiedGoLogin'.tr());
     final navigator = Navigator.of(context);
-    final uiRole = AuthRole.toUi(state.role);
     navigator.pop();
     if (state.authMode == AuthMode.signup) {
       navigator.pushNamedAndRemoveUntil(
-        AppRoutes.loginView,
+        AppRoutes.completeProfileView,
         (route) => false,
-        arguments: {'mode': AuthMode.login, 'role': uiRole},
+        arguments: 'doctor',
       );
+      return;
     }
+    CustomToast.success(context, 'auth.otp.verifiedGoLogin'.tr());
   }
 
   void _onResetVerified(BuildContext context) {

@@ -160,7 +160,7 @@ class _LoginViewState extends State<LoginView> {
                           const SizedBox(height: 20),
                           Row(
                             children: [
-                              const SizedBox(width: 10),
+                             // const SizedBox(width: 10),
                               Expanded(
                                 child: CustomTextFormField(
                                   validator: AppValidator.phone,
@@ -172,7 +172,7 @@ class _LoginViewState extends State<LoginView> {
                                   ],
                                   padding: const EdgeInsets.only(
                                     left: 16,
-                                    right: 5,
+                                    right: 16,
                                     top: 5,
                                     bottom: 5,
                                   ),
