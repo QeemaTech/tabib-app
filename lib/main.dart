@@ -29,11 +29,8 @@ void main() async {
   configureDependencies();
 
   unawaited(() async {
-    await FcmService.requestNotificationPermission();
-    await Future.wait([
-      FcmService.currentToken(),
-      LocalNotificationService.initLocalNotification(),
-    ]);
+    await LocalNotificationService.initLocalNotification();
+    await FcmService.initFcmService();
   }());
   FcmService.listenForTokenRefresh((token) async {
     if (token.isEmpty) {

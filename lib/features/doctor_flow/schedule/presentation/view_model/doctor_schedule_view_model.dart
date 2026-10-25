@@ -1,7 +1,7 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tabib_app/core/base_state/base_state.dart';
+import 'package:tabib_app/core/utilities/api_date_format.dart';
 import 'package:tabib_app/core/error_handling/result.dart';
 import 'package:tabib_app/features/doctor_flow/schedule/data/models/request/update_day_schedule_request.dart';
 import 'package:tabib_app/features/doctor_flow/schedule/domain/entities/schedule_day_entity.dart';
@@ -101,7 +101,7 @@ class DoctorScheduleViewModel extends Cubit<DoctorScheduleState> {
   Future<void> loadPreview() async {
     emit(state.copyWith(previewState: BaseState.loading()));
 
-    final date = DateFormat('yyyy-MM-dd').format(state.previewDate);
+    final date = formatApiDate(state.previewDate);
     final result = await doctorScheduleRepo.getPreview(date);
     switch (result) {
       case Success<SchedulePreviewEntity>():

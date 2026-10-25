@@ -1,8 +1,8 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tabib_app/core/base_state/base_state.dart';
 import 'package:tabib_app/core/error_handling/result.dart';
+import 'package:tabib_app/core/utilities/api_date_format.dart';
 import 'package:tabib_app/features/doctor_flow/reservations/domain/entities/doctor_appointment_entity.dart';
 import 'package:tabib_app/features/doctor_flow/reservations/domain/repo/doctor_appointments_repo.dart';
 import 'package:tabib_app/features/doctor_flow/reservations/presentation/view_model/doctor_appointments_state.dart';
@@ -33,7 +33,7 @@ class DoctorAppointmentsViewModel extends Cubit<DoctorAppointmentsState> {
     }
 
     final date = state.filter == DoctorAppointmentsFilter.all
-        ? DateFormat('yyyy-MM-dd').format(state.selectedDate)
+        ? formatApiDate(state.selectedDate)
         : null;
 
     final result = await doctorAppointmentsRepo.getAppointments(

@@ -124,41 +124,6 @@ class _SignUpViewState extends State<SignUpView> {
                         ),
                         Row(
                           children: [
-                            BlocBuilder<PatientAuthViewModel, AuthState>(
-                              builder: (context, state) {
-                                final countryCode = state.countryCode;
-                                return countryCode != null
-                                    ? Container(
-                                        padding: const EdgeInsets.all(16),
-                                        decoration: BoxDecoration(
-                                          color: theme.whiteColor,
-                                          borderRadius: BorderRadius.circular(
-                                            10,
-                                          ),
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color: theme.primaryColor
-                                                  .withValues(alpha: 0.1),
-                                              blurRadius: 10,
-                                              offset: const Offset(0, 4),
-                                            ),
-                                            BoxShadow(
-                                              color: theme.primaryColor
-                                                  .withValues(alpha: 0.1),
-                                              blurRadius: 10,
-                                              offset: const Offset(-2, 0),
-                                            ),
-                                          ],
-                                        ),
-                                        child: Text(
-                                          countryCode,
-                                          style: theme.bold12,
-                                        ),
-                                      )
-                                    : const SizedBox.shrink();
-                              },
-                            ),
-                            const SizedBox(width: 10),
                             Expanded(
                               child: CustomTextFormField(
                                 validator: AppValidator.phone,

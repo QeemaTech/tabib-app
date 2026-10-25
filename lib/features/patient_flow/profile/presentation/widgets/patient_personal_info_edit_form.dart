@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tabib_app/core/extension/app_extension.dart';
+import 'package:tabib_app/core/utilities/api_date_format.dart';
 import 'package:tabib_app/core/utilities/custom_text_form_filed.dart';
 import 'package:tabib_app/features/patient_flow/profile/domain/entities/patient_profile_entity.dart';
 import 'package:tabib_app/features/patient_flow/profile/presentation/view_model/patient_profile_view_model.dart';
@@ -190,7 +191,7 @@ class _PatientPersonalInfoEditFormState
           fullNameAr: _fullNameArController.text,
           fullNameEn: _fullNameEnController.text,
           fullNameSo: _fullNameSoController.text,
-          dateOfBirth: DateFormat('yyyy-MM-dd').format(_dateOfBirth!),
+          dateOfBirth: formatApiDate(_dateOfBirth!),
           gender: _gender,
           bloodType: _bloodType,
           allergies: _allergiesController.text,

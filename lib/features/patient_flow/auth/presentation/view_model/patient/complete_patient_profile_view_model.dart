@@ -4,6 +4,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tabib_app/core/app_services/image_picker_services.dart';
 import 'package:tabib_app/core/base_state/base_state.dart';
+import 'package:tabib_app/core/utilities/api_date_format.dart';
 import 'package:tabib_app/core/error_handling/result.dart';
 import 'package:tabib_app/features/patient_flow/auth/domain/entities/patient_health_profile_entity.dart';
 import 'package:tabib_app/features/patient_flow/auth/domain/entities/patient_health_profile_result_entity.dart';
@@ -107,7 +108,7 @@ class CompletePatientProfileViewModel
     emit(state.copyWith(healthProfileState: BaseState.loading()));
 
     final entity = PatientHealthProfileEntity(
-      dateOfBirth: DateFormat('yyyy-MM-dd').format(dateOfBirth),
+      dateOfBirth: formatApiDate(dateOfBirth),
       gender: gender,
       heightCm: heightCm,
       weightKg: weightKg,
