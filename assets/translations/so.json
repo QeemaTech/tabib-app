@@ -500,7 +500,8 @@
       "chooseBirthDate": "Dooro taariikhda dhalashada",
       "editTitle": "Wax ka beddel xogta shakhsiga",
       "save": "Kaydi",
-      "updateSuccess": "Profile-ka si guul leh ayaa loo cusboonaysiiyay"
+      "updateSuccess": "Profile-ka si guul leh ayaa loo cusboonaysiiyay",
+      "changePhoto": "Beddel sawirka"
     },
     "doctor": {
       "earnings": "Dakhliga",

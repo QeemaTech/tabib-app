@@ -29,6 +29,8 @@ class PatientProfileRepoImpl implements PatientProfileRepo {
     required String bloodType,
     required String allergies,
     required String chronicConditions,
+    required String heightCm,
+    required String weightKg,
   }) async {
     final response = await dataSource.updatePatientProfile(
       UpdatePatientProfileRequest(
@@ -40,8 +42,16 @@ class PatientProfileRepoImpl implements PatientProfileRepo {
         bloodType: bloodType,
         allergies: allergies,
         chronicConditions: chronicConditions,
+        heightCm: heightCm,
+        weightKg: weightKg,
       ),
     );
+    return _mapResponse(response);
+  }
+
+  @override
+  Future<Result<PatientProfileEntity>> uploadAvatar(String filePath) async {
+    final response = await dataSource.uploadAvatar(filePath);
     return _mapResponse(response);
   }
 

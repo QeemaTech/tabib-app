@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tabib_app/core/api/api_client.dart';
 import 'package:tabib_app/core/error_handling/execute_api.dart';
@@ -22,5 +23,13 @@ class PatientProfileDataSourceImpl implements PatientProfileDataSource {
     UpdatePatientProfileRequest request,
   ) {
     return executeApi(() => apiClient.updatePatientProfile(request));
+  }
+
+  @override
+  Future<Result<PatientProfileResponse>> uploadAvatar(String filePath) {
+    return executeApi(() async {
+      final avatar = await MultipartFile.fromFile(filePath);
+      return apiClient.updatePatientProfileAvatar(avatar: avatar);
+    });
   }
 }

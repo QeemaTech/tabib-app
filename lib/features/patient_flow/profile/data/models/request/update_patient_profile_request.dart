@@ -20,6 +20,10 @@ class UpdatePatientProfileRequest {
   final String allergies;
   @JsonKey(name: 'chronicConditions')
   final String chronicConditions;
+  @JsonKey(name: 'heightCm')
+  final String heightCm;
+  @JsonKey(name: 'weightKg')
+  final String weightKg;
 
   const UpdatePatientProfileRequest({
     required this.fullNameAr,
@@ -30,6 +34,8 @@ class UpdatePatientProfileRequest {
     required this.bloodType,
     required this.allergies,
     required this.chronicConditions,
+    required this.heightCm,
+    required this.weightKg,
   });
 
   factory UpdatePatientProfileRequest.fromJson(Map<String, dynamic> json) =>

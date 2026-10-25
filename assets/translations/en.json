@@ -500,7 +500,8 @@
       "chooseBirthDate": "Choose birth date",
       "editTitle": "Edit personal info",
       "save": "Save",
-      "updateSuccess": "Profile updated successfully"
+      "updateSuccess": "Profile updated successfully",
+      "changePhoto": "Change photo"
     },
     "doctor": {
       "earnings": "Earnings",

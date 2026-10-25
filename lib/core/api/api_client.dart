@@ -430,6 +430,12 @@ abstract class ApiClient {
     @Body() UpdatePatientProfileRequest request,
   );
 
+  @MultiPart()
+  @POST(EndPoint.patientProfileAvatar)
+  Future<PatientProfileResponse> updatePatientProfileAvatar({
+    @Part(name: 'avatar') required MultipartFile avatar,
+  });
+
   @GET(EndPoint.doctorProfile)
   Future<DoctorProfileResponse> getDoctorProfile();
 

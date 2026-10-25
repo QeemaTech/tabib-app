@@ -1,11 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tabib_app/core/app_services/image_picker_services.dart';
+import 'package:tabib_app/core/di/di.dart';
 import 'package:tabib_app/core/extension/app_extension.dart';
 import 'package:tabib_app/core/utilities/api_date_format.dart';
 import 'package:tabib_app/core/utilities/custom_text_form_filed.dart';
 import 'package:tabib_app/features/patient_flow/profile/domain/entities/patient_profile_entity.dart';
 import 'package:tabib_app/features/patient_flow/profile/presentation/view_model/patient_profile_view_model.dart';
+import 'package:tabib_app/features/patient_flow/profile/presentation/widgets/patient_profile_avatar_picker.dart';
 import 'package:tabib_app/features/patient_flow/profile/presentation/widgets/profile_blood_type_selector.dart';
 import 'package:tabib_app/features/patient_flow/profile/presentation/widgets/profile_edit_actions_row.dart';
 import 'package:tabib_app/features/patient_flow/profile/presentation/widgets/profile_gender_selector.dart';
@@ -34,9 +37,12 @@ class _PatientPersonalInfoEditFormState
   late final TextEditingController _fullNameSoController;
   late final TextEditingController _allergiesController;
   late final TextEditingController _chronicConditionsController;
+  late final TextEditingController _heightController;
+  late final TextEditingController _weightController;
   late DateTime? _dateOfBirth;
   late String _gender;
   late String _bloodType;
+  String? _avatarPath;
 
   static const _bloodTypes = [
     'A+',
@@ -59,6 +65,12 @@ class _PatientPersonalInfoEditFormState
     _allergiesController = TextEditingController(text: profile.allergies);
     _chronicConditionsController =
         TextEditingController(text: profile.chronicConditions);
+    _heightController = TextEditingController(
+      text: profile.heightCm > 0 ? '${profile.heightCm}' : '',
+    );
+    _weightController = TextEditingController(
+      text: profile.weightKg > 0 ? '${profile.weightKg}' : '',
+    );
     _dateOfBirth = DateTime.tryParse(profile.dateOfBirth);
     _gender = profile.gender.toUpperCase() == 'FEMALE' ? 'FEMALE' : 'MALE';
     _bloodType = profile.bloodType.isEmpty ? 'O+' : profile.bloodType;
@@ -71,6 +83,8 @@ class _PatientPersonalInfoEditFormState
     _fullNameSoController.dispose();
     _allergiesController.dispose();
     _chronicConditionsController.dispose();
+    _heightController.dispose();
+    _weightController.dispose();
     super.dispose();
   }
 
@@ -86,6 +100,11 @@ class _PatientPersonalInfoEditFormState
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          PatientProfileAvatarPicker(
+            avatarUrl: widget.profile.avatarUrl,
+            localPath: _avatarPath,
+            onPick: _pickAvatar,
+          ),
           ProfileLabeledField(
             label: 'profile.personal.fullNameAr'.tr(),
             child: CustomTextFormField(
@@ -132,6 +151,32 @@ class _PatientPersonalInfoEditFormState
             ),
           ),
           ProfileLabeledField(
+            label: 'profile.personal.height'.tr(),
+            child: CustomTextFormField(
+              controller: _heightController,
+              hintText: 'profile.personal.height'.tr(),
+              keyboardType: TextInputType.number,
+              validator: _positiveIntValidator,
+              suffixWidget: Text(
+                'patients.details.cm'.tr(),
+                style: theme.regular14.copyWith(color: theme.textColor300),
+              ),
+            ),
+          ),
+          ProfileLabeledField(
+            label: 'profile.personal.weight'.tr(),
+            child: CustomTextFormField(
+              controller: _weightController,
+              hintText: 'profile.personal.weight'.tr(),
+              keyboardType: TextInputType.number,
+              validator: _positiveIntValidator,
+              suffixWidget: Text(
+                'patients.details.kg'.tr(),
+                style: theme.regular14.copyWith(color: theme.textColor300),
+              ),
+            ),
+          ),
+          ProfileLabeledField(
             label: 'profile.personal.bloodType'.tr(),
             child: ProfileBloodTypeSelector(
               selected: _bloodType,
@@ -173,6 +218,23 @@ class _PatientPersonalInfoEditFormState
     return null;
   }
 
+  String? _positiveIntValidator(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'validation.required'.tr();
+    }
+    final parsed = int.tryParse(value.trim());
+    if (parsed == null || parsed <= 0) {
+      return 'validation.required'.tr();
+    }
+    return null;
+  }
+
+  Future<void> _pickAvatar() async {
+    final file = await getIt<ImagePickerServices>().pickImage();
+    if (!mounted || file == null) return;
+    setState(() => _avatarPath = file.path);
+  }
+
   Future<void> _pickDate() async {
     final selected = await showDatePicker(
       context: context,
@@ -196,6 +258,9 @@ class _PatientPersonalInfoEditFormState
           bloodType: _bloodType,
           allergies: _allergiesController.text,
           chronicConditions: _chronicConditionsController.text,
+          heightCm: _heightController.text,
+          weightKg: _weightController.text,
+          avatarPath: _avatarPath,
         );
   }
 }

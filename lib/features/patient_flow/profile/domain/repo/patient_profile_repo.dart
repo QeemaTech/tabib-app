@@ -13,5 +13,9 @@ abstract interface class PatientProfileRepo {
     required String bloodType,
     required String allergies,
     required String chronicConditions,
+    required String heightCm,
+    required String weightKg,
   });
+
+  Future<Result<PatientProfileEntity>> uploadAvatar(String filePath);
 }

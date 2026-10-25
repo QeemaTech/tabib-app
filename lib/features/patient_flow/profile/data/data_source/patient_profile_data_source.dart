@@ -8,4 +8,6 @@ abstract interface class PatientProfileDataSource {
   Future<Result<PatientProfileResponse>> updatePatientProfile(
     UpdatePatientProfileRequest request,
   );
+
+  Future<Result<PatientProfileResponse>> uploadAvatar(String filePath);
 }

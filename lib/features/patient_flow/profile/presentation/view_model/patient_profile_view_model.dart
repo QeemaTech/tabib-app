@@ -58,6 +58,9 @@ class PatientProfileViewModel extends Cubit<PatientProfileState> {
     required String bloodType,
     required String allergies,
     required String chronicConditions,
+    required String heightCm,
+    required String weightKg,
+    String? avatarPath,
   }) async {
     emit(state.copyWith(updateProfileState: BaseState.loading()));
     final result = await patientProfileRepo.updatePatientProfile(
@@ -69,15 +72,38 @@ class PatientProfileViewModel extends Cubit<PatientProfileState> {
       bloodType: bloodType.trim(),
       allergies: allergies.trim(),
       chronicConditions: chronicConditions.trim(),
+      heightCm: heightCm.trim(),
+      weightKg: weightKg.trim(),
     );
     switch (result) {
       case Success<PatientProfileEntity>():
-        emit(
-          state.copyWith(
-            updateProfileState: BaseState.loaded(result.data),
-            profileState: BaseState.loaded(result.data),
-          ),
-        );
+        final path = avatarPath?.trim() ?? '';
+        if (path.isEmpty) {
+          emit(
+            state.copyWith(
+              updateProfileState: BaseState.loaded(result.data),
+              profileState: BaseState.loaded(result.data),
+            ),
+          );
+          return;
+        }
+        final avatarResult = await patientProfileRepo.uploadAvatar(path);
+        switch (avatarResult) {
+          case Success<PatientProfileEntity>():
+            emit(
+              state.copyWith(
+                updateProfileState: BaseState.loaded(avatarResult.data),
+                profileState: BaseState.loaded(avatarResult.data),
+              ),
+            );
+          case Failure<PatientProfileEntity>():
+            emit(
+              state.copyWith(
+                updateProfileState: BaseState.error(avatarResult.errorMessage),
+                profileState: BaseState.loaded(result.data),
+              ),
+            );
+        }
       case Failure<PatientProfileEntity>():
         emit(
           state.copyWith(

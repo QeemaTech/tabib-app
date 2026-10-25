@@ -63,6 +63,7 @@ class EndPoint {
   static const String doctorSchedulePreview = "/doctor/schedule/preview";
   static const String doctorScheduleDay = "/doctor/schedule/{dayOfWeek}";
   static const String patientProfile = "/patient/profile";
+  static const String patientProfileAvatar = "/patient/profile/avatar";
   static const String doctorProfile = "/doctor/profile";
   static const String specialties = "/specialties";
   static const String doctorProfessionalTitles =

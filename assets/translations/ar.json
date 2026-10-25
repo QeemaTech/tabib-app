@@ -500,7 +500,8 @@
       "chooseBirthDate": "اختر تاريخ الميلاد",
       "editTitle": "تعديل المعلومات الشخصية",
       "save": "حفظ",
-      "updateSuccess": "تم تحديث الملف الشخصي بنجاح"
+      "updateSuccess": "تم تحديث الملف الشخصي بنجاح",
+      "changePhoto": "تغيير الصورة"
     },
     "doctor": {
       "earnings": "الأرباح",
