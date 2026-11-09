@@ -65,6 +65,9 @@ import 'package:tabib_app/features/patient_flow/records/data/models/response/pat
 import 'package:tabib_app/features/doctor_flow/patients/data/models/response/doctor_patients_response.dart';
 import 'package:tabib_app/features/doctor_flow/patients/data/models/response/patient_file_response.dart';
 import 'package:tabib_app/features/patient_flow/profile/data/models/request/update_patient_profile_request.dart';
+import 'package:tabib_app/features/doctor_flow/profile/data/models/request/update_doctor_personal_request.dart';
+import 'package:tabib_app/features/doctor_flow/profile/data/models/request/update_doctor_practice_request.dart';
+import 'package:tabib_app/features/doctor_flow/profile/data/models/response/doctor_practice_response.dart';
 import 'package:tabib_app/features/doctor_flow/profile/data/models/response/doctor_profile_response.dart';
 import 'package:tabib_app/features/patient_flow/profile/data/models/response/patient_profile_response.dart';
 import 'package:tabib_app/features/doctor_flow/reservations/data/models/request/create_doctor_report_request.dart';
@@ -444,6 +447,19 @@ abstract class ApiClient {
   Future<DoctorProfileResponse> updateDoctorProfileAvatar({
     @Part(name: 'avatar') required MultipartFile avatar,
   });
+
+  @PATCH(EndPoint.doctorProfilePersonal)
+  Future<DoctorProfileResponse> updateDoctorPersonalProfile(
+    @Body() UpdateDoctorPersonalRequest request,
+  );
+
+  @GET(EndPoint.doctorProfilePractice)
+  Future<DoctorPracticeResponse> getDoctorPractice();
+
+  @PATCH(EndPoint.doctorProfilePractice)
+  Future<DoctorPracticeResponse> updateDoctorPractice(
+    @Body() UpdateDoctorPracticeRequest request,
+  );
 
   @GET(EndPoint.specialties)
   Future<DoctorSpecialtiesResponse> getDoctorSpecialties({

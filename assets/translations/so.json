@@ -275,6 +275,11 @@
       "overlap": "Waqtiyadu isma dul dhigi karaan."
     }
   },
+  "appointment": {
+    "chatDuration": "Muddada Wada-hadalka",
+    "callDuration": "Muddada Wicitaanka Codka",
+    "videoCallDuration": "Muddada Wicitaanka Fiidyowga"
+  },
   "appointments": {
     "confirmed": "La xaqiijiyay",
     "specialties": "Takhasusyada",
@@ -536,7 +541,16 @@
       "bioAr": "Taariikh nololeed (Carabi)",
       "bioEn": "Taariikh nololeed (Ingiriis)",
       "contactInfo": "Macluumaadka Xiriirka",
-      "professionalInfo": "Macluumaadka Xirfadeed"
+      "professionalInfo": "Macluumaadka Xirfadeed",
+      "practiceSettings": "Dejinta Khidmadaha & Shaqada",
+      "practiceSettingsSubtitle": "Takhasusyada, khidmadaha la-tashiga, iyo klinigga",
+      "consultationFees": "Khidmadaha La-tashiga",
+      "durations": "Muddada La-tashiga",
+      "online": "Heerka Khadka (Online)",
+      "onlineAvailable": "Diyaar u ah la-tashiga hadda",
+      "offline": "Khadka ka maqan",
+      "practiceUpdateSuccess": "Dejinta shaqada si guul leh ayaa loo cusboonaysiiyay",
+      "updateSuccess": "Xogta si guul leh ayaa loo cusboonaysiiyay"
     }
   },
   "notifications": {

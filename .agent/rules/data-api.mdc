@@ -1,0 +1,20 @@
+---
+description: Data layer, Retrofit API, JSON models, Failure mapping
+globs: lib/feature/**/data/**/*.dart,lib/core/api/**/*.dart,lib/core/error_handling/**/*.dart
+alwaysApply: false
+---
+
+# Data & API
+
+## Contract
+- Catch at data boundary → typed `Failure`. Never leak `Dio`/`DioException`/`Response` past data.
+- Repos map models → entities via mapper extensions (`toEntity()`).
+
+## Models
+- `json_serializable` only (`@JsonSerializable(explicitToJson: true)`).
+- Immutable `final` fields. Commit `*.g.dart`. Run `build_runner` after changes.
+
+## API
+- Retrofit on `ApiClient` / feature services — no raw `Dio` calls outside clients.
+- `@GET/@POST/...` + `@Body/@Query/@Path` — no string-built URLs.
+- Register Dio + clients in `core/di/` via `injectable`.

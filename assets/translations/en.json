@@ -275,6 +275,11 @@
       "overlap": "Time windows cannot overlap."
     }
   },
+  "appointment": {
+    "chatDuration": "Chat Duration",
+    "callDuration": "Voice Call Duration",
+    "videoCallDuration": "Video Call Duration"
+  },
   "appointments": {
     "confirmed": "Confirmed",
     "specialties": "Specialties",
@@ -397,7 +402,7 @@
       "title": "Welcome",
       "subtitle": "Here's a quick look at your day"
     },
-      "search": {
+    "search": {
       "title": "Search",
       "hint": "Search for doctor or specialty",
       "specHint": "Search for specialization",
@@ -536,7 +541,16 @@
       "bioAr": "Bio (Arabic)",
       "bioEn": "Bio (English)",
       "contactInfo": "Contact Information",
-      "professionalInfo": "Professional Information"
+      "professionalInfo": "Professional Information",
+      "practiceSettings": "Practice & Fees Settings",
+      "practiceSettingsSubtitle": "Specialties, consultation fees, and clinic",
+      "consultationFees": "Consultation Fees",
+      "durations": "Consultation Durations",
+      "online": "Online Availability",
+      "onlineAvailable": "Available for consultations",
+      "offline": "Offline",
+      "practiceUpdateSuccess": "Practice settings updated successfully",
+      "updateSuccess": "Profile updated successfully"
     }
   },
   "notifications": {

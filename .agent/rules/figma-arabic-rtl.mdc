@@ -1,0 +1,13 @@
+---
+description: Figma Arabic/RTL — do not copy start/end alignment from Arabic mocks; easy_localization handles direction
+alwaysApply: false
+---
+
+# Figma Arabic alignment
+
+when the design in figma in arabic don't make a main aliement.start or end i will handle the localization by easy_localization
+
+- Do not set `MainAxisAlignment.start` / `.end` (or visual right/left text alignment) to mirror Arabic Figma.
+- Use `.tr()`, logical `TextAlign.start`, `EdgeInsetsDirectional` / symmetric padding.
+- No manual `Directionality(rtl)`.
+- Full skill: `.cursor/skills/figma-arabic-rtl/SKILL.md`

@@ -1,0 +1,149 @@
+---
+description: Project Cursor.md — architecture, Flutter, feature scaffold (always on)
+alwaysApply: true
+---
+
+# Cursor.md
+
+<!--
+Loads on EVERY message in this project.
+Golden Test before adding rules: "Would removing this cause mistakes?" If not — cut.
+Do not restate language defaults. Only project-specific decisions.
+-->
+
+---
+
+# Section A — General Engineering Rules
+
+## 1) Architecture & Separation of Concerns (YOU MUST FOLLOW)
+- Follow layer boundaries strictly: presentation → domain → data
+- Never bypass layers or mix responsibilities
+- UI/presentation has ZERO business logic — only rendering, interaction, and state observation
+- Business logic lives in domain (entities + repo contracts); orchestration in Cubits via domain repos
+- Data access (APIs, storage) lives in the data layer
+- Do not introduce new abstractions or patterns without justification
+
+## 2) Shared Code (IMPORTANT)
+- Any reusable logic, utility, constant, extension, or helper used in 2+ places goes in `lib/core/`
+- Check `lib/core/` before creating new shared code — never duplicate across features
+- A widget or feature used by both roles is copied into `doctor_flow` and `patient_flow`. Do not import one flow from the other
+- Helpers that are not a feature and are used by both flows still belong in `lib/core/`
+
+## 3) Error Handling
+- Errors flow cleanly across layers — never skip layers
+- Handle null, empty, loading, and error states explicitly — no silent failures
+- Catch errors at the data boundary (`executeApi` → `Failure`), not deep inside business logic
+
+## 4) Change Discipline
+- Make the smallest change that solves the problem
+- Fix root causes, not symptoms
+- Don't refactor unrelated code unless explicitly requested
+- Never break existing functionality, APIs, flows, or UX unless explicitly instructed
+- Read relevant code before modifying it — state assumptions when unclear
+
+## 5) Dependencies
+- Don't add new packages without justification
+- Any new package must be: latest stable, well-maintained, production-grade
+
+## 6) Security
+- Never hardcode secrets, tokens, or credentials
+- Never log sensitive information
+- Validate all external and API input
+- Proactively flag security risks when spotted
+
+---
+
+# Section B — Flutter / Dart Specific Rules
+
+## 1) State Management
+- Use **Cubit** for feature and application state — not Riverpod, Provider, or GetX
+- Cubits depend on **domain repositories** only — never on data sources, `ApiClient`, or models
+- `setState` is allowed ONLY for local UI state (toggles, obscure password, focus) — never for business logic
+- Keep `setState` scoped to the smallest widget possible
+
+## 2) Domain Layer Purity
+- Domain layer must have ZERO Flutter imports
+- No `package:flutter/...` in any file under `domain/`
+
+## 3) Feature Folder Structure
+- Features live under `lib/features/doctor_flow/{feature}/` or `lib/features/patient_flow/{feature}/`
+- Each feature: `data/`, `domain/`, `presentation/`
+- `doctor_flow` must not import `patient_flow`, and `patient_flow` must not import `doctor_flow`
+- Only `lib/core/routes/app_routes.dart` may reference both shells
+- Welcome and the role picker stay in `lib/features/entry/`
+
+## 4) Error Handling Contract
+- Data layer: catch via `executeApi` → `Result` Success/Failure (never leak Dio)
+- Domain repos: return `Future<Result<Entity>>`
+- Presentation: map to `BaseState` + user-facing toasts/messages
+
+## 5) Dependency Injection
+- Use **`injectable`** + `getIt` — register in `lib/core/di/`
+- Cubits, data sources, and repositories are resolved via `getIt`, not instantiated manually
+- Annotate: `@injectable` (Cubit), `@LazySingleton(as: Interface)` (DS/Repo)
+
+## 6) Build Method Discipline (IMPORTANT)
+- Prefer `const` constructors wherever possible
+- NEVER create `TextEditingController`, `AnimationController`, `FocusNode`, or other expensive objects inside `build()`
+- Avoid heavy work inside `build()`
+- Dispose controllers and focus nodes in `StatefulWidget.dispose()`
+- Prefer small, composed widgets to minimize rebuild scope
+- Use `BlocBuilder`/`BlocSelector` on the smallest widget that needs the state — never wrap the whole tree unnecessarily
+
+## 7) Widget Decomposition & File Size (YOU MUST FOLLOW)
+- **Never use helper functions that return Widgets** — extract a dedicated `Widget` class
+- **One widget per file** — under `presentation/widgets/`
+- **Never use private widgets** (`_WidgetName`) for anything reusable or testable; keep widgets public
+- **Hard file size limit: 300 lines** — split if exceeded (presentation). Domain/data follow cohesion.
+
+## 8) JSON Serialization
+- Use **`json_serializable`** — no hand-written `fromJson`/`toJson`
+- Run `build_runner` after model changes; commit `*.g.dart`
+- Prefer `@JsonSerializable(explicitToJson: true)`
+- Immutable models: `final` fields only
+- Fail fast on critical bad data when validation is required
+
+## 9) API Client (Retrofit)
+- Use **`retrofit`** on `lib/core/api/api_client.dart` — no raw `Dio`/`http` outside clients
+- Paths in `lib/core/api/api_constant.dart` — no string-built URLs
+- Annotate with `@GET`/`@POST`/… + `@Body`/`@Query`/`@Path`
+- Return `Future<T>` typed models — never `dynamic`
+- Errors at data boundary only; never expose `Response`/`DioException`/`Dio` to domain or presentation
+- Register Dio + `ApiClient` in `core/di/` via injectable
+- Commit generated `*.g.dart`; keep `ApiClient` under 300 lines — split by resource if it grows
+
+## 10) UI infrastructure
+- Screen names: `.....View`
+- Loading: `lib/core/widget/custom_loading.dart`
+- Image/SVG: `lib/core/widget/custom_image_view.dart`
+- Localization: `easy_localization` (`.tr()`)
+
+## 11) Theme (Presentation — YOU MUST FOLLOW)
+- Always use `context.theme` (`AppThemeExtension` from `lib/core/theme/theme_extension.dart`)
+- Never hardcode `Colors.*`, raw hex, or ad-hoc `TextStyle`
+- Common mappings: titles → `bold24`/`semiBold18` + `textColor`; body/meta → `regular14` + `subTextColor`; accents/links → `primary`; borders/icons → `grayNormal`
+
+## 12) Feature Scaffold Pattern (YOU MUST FOLLOW)
+Each feature follows this layered structure:
+
+### Data Layer
+- **Response models**: `data/models/response/{feature}_response.dart` — `@JsonSerializable()`, nullable fields, `@JsonKey(name: "...")`, `fromJson`/`toJson`, part `.g.dart`. Nested response classes in the same file.
+- **Request models**: `data/models/request/{action}_request.dart` — same pattern.
+- **Mapper**: `data/mapper/{feature}_mapper.dart` — extension on response with `toEntity()`.
+- **Data Source (abstract)**: `data/data_source/{feature}_data_source.dart` — `abstract interface class`, methods return `Future<Result<ResponseModel>>`.
+- **Data Source (impl)**: `data/data_source/{feature}_data_source_impl.dart` — `@LazySingleton(as: …)`, `executeApi(() => apiClient.method(...))`.
+- **Repo (impl)**: `data/repo/{feature}_repo_impl.dart` — `@LazySingleton(as: FeatureRepo)`, call DS, switch on `Result`, map `.toEntity()`.
+
+### Domain Layer
+- **Entities**: `domain/entities/{entity}_entity.dart` — `Equatable`, named params, `props`.
+- **Repo (abstract)**: `domain/repo/{feature}_repo.dart` — `abstract interface class`, `Future<Result<Entity>>`.
+
+### Presentation Layer
+- **State**: `presentation/view_model/{feature}_state.dart` — `Equatable` + `BaseState<T>` + `copyWith`.
+- **ViewModel**: `presentation/view_model/{feature}_view_model.dart` — `@injectable`, `Cubit<FeatureState>`: `emit(loading)` → repo → switch `Result` → `emit(loaded)` / `emit(error)`.
+- **Views**: `presentation/views/{screen_name}_view.dart` — `.....View`.
+- **Widgets**: one public widget per file under `presentation/widgets/`.
+
+### DI Registration
+- Chain: `ApiClient → DataSourceImpl → RepoImpl → ViewModel`
+- Also see `.cursor/skills/auth-clean-architecture/` for auth endpoint checklist.

@@ -95,6 +95,20 @@ class DocProfileContent extends StatelessWidget {
             },
           ),
           const SizedBox(height: 12),
+          ProfileMenuItem(
+            title: 'profile.doctor.practiceSettings'.tr(),
+            subtitle: 'profile.doctor.practiceSettingsSubtitle'.tr(),
+            icon: Icons.medical_services_outlined,
+            onTap: () async {
+              await Navigator.of(context).pushNamed(
+                AppRoutes.doctorPracticeView,
+              );
+              if (context.mounted) {
+                context.read<DoctorProfileViewModel>().refreshProfile();
+              }
+            },
+          ),
+          const SizedBox(height: 12),
           const ProfileLanguageSection(),
           const SizedBox(height: 12),
           ProfileMenuItem(

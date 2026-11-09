@@ -10,6 +10,7 @@ import 'package:tabib_app/features/doctor_flow/profile/domain/entities/doctor_pr
 import 'package:tabib_app/features/doctor_flow/profile/presentation/view_model/doctor_profile_state.dart';
 import 'package:tabib_app/features/doctor_flow/profile/presentation/view_model/doctor_profile_view_model.dart';
 import 'package:tabib_app/features/doctor_flow/profile/presentation/widgets/doctor_personal_details_card.dart';
+import 'package:tabib_app/features/doctor_flow/profile/presentation/widgets/doctor_personal_info_edit_form.dart';
 import 'package:tabib_app/features/doctor_flow/profile/presentation/widgets/doctor_profile_header_card.dart';
 
 class DoctorPersonalInfoView extends StatelessWidget {
@@ -24,28 +25,61 @@ class DoctorPersonalInfoView extends StatelessWidget {
   }
 }
 
-class _DoctorPersonalInfoBody extends StatelessWidget {
+class _DoctorPersonalInfoBody extends StatefulWidget {
   const _DoctorPersonalInfoBody();
+
+  @override
+  State<_DoctorPersonalInfoBody> createState() =>
+      _DoctorPersonalInfoBodyState();
+}
+
+class _DoctorPersonalInfoBodyState extends State<_DoctorPersonalInfoBody> {
+  bool _isEditing = false;
 
   @override
   Widget build(BuildContext context) {
     final theme = context.appTheme;
-    return BlocListener<DoctorProfileViewModel, DoctorProfileState>(
-      listenWhen: (previous, current) =>
-          previous.avatarState != current.avatarState,
-      listener: (context, state) {
-        final avatarState = state.avatarState;
-        if (avatarState.isLoaded) {
-          CustomToast.success(context, 'profile.doctor.avatarSuccess'.tr());
-          context.read<DoctorProfileViewModel>().resetAvatarState();
-        } else if (avatarState.isError) {
-          CustomToast.error(
-            context,
-            avatarState.errorMessage ?? 'errors.unknown'.tr(),
-          );
-          context.read<DoctorProfileViewModel>().resetAvatarState();
-        }
-      },
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<DoctorProfileViewModel, DoctorProfileState>(
+          listenWhen: (previous, current) =>
+              previous.avatarState != current.avatarState,
+          listener: (context, state) {
+            final avatarState = state.avatarState;
+            if (avatarState.isLoaded) {
+              CustomToast.success(context, 'profile.doctor.avatarSuccess'.tr());
+              context.read<DoctorProfileViewModel>().resetAvatarState();
+            } else if (avatarState.isError) {
+              CustomToast.error(
+                context,
+                avatarState.errorMessage ?? 'errors.unknown'.tr(),
+              );
+              context.read<DoctorProfileViewModel>().resetAvatarState();
+            }
+          },
+        ),
+        BlocListener<DoctorProfileViewModel, DoctorProfileState>(
+          listenWhen: (previous, current) =>
+              previous.updatePersonalState != current.updatePersonalState,
+          listener: (context, state) {
+            final updateState = state.updatePersonalState;
+            if (updateState.isLoaded) {
+              CustomToast.success(
+                context,
+                'profile.doctor.updateSuccess'.tr(),
+              );
+              context.read<DoctorProfileViewModel>().resetUpdatePersonalState();
+              setState(() => _isEditing = false);
+            } else if (updateState.isError) {
+              CustomToast.error(
+                context,
+                updateState.errorMessage ?? 'errors.unknown'.tr(),
+              );
+              context.read<DoctorProfileViewModel>().resetUpdatePersonalState();
+            }
+          },
+        ),
+      ],
       child: Scaffold(
         backgroundColor: theme.backgroundColor,
         appBar: AppBar(
@@ -53,9 +87,27 @@ class _DoctorPersonalInfoBody extends StatelessWidget {
           elevation: 0,
           centerTitle: true,
           title: Text(
-            'profile.personalInfo'.tr(),
+            _isEditing
+                ? 'profile.personal.editTitle'.tr()
+                : 'profile.personalInfo'.tr(),
             style: theme.bold18.copyWith(color: theme.textColor600),
           ),
+          actions: [
+            if (!_isEditing)
+              BlocBuilder<DoctorProfileViewModel, DoctorProfileState>(
+                buildWhen: (previous, current) =>
+                    previous.profileState != current.profileState,
+                builder: (context, state) {
+                  if (!state.profileState.isLoaded) {
+                    return const SizedBox.shrink();
+                  }
+                  return IconButton(
+                    onPressed: () => setState(() => _isEditing = true),
+                    icon: Icon(Icons.edit_outlined, color: theme.primaryColor),
+                  );
+                },
+              ),
+          ],
         ),
         body: BlocBuilder<DoctorProfileViewModel, DoctorProfileState>(
           buildWhen: (previous, current) =>
@@ -70,9 +122,14 @@ class _DoctorPersonalInfoBody extends StatelessWidget {
                 message: profileState.errorMessage ?? '',
               );
             }
-            return _DoctorPersonalInfoSuccessWidget(
-              profile: profileState.data!,
-            );
+            final profile = profileState.data!;
+            if (_isEditing) {
+              return DoctorPersonalInfoEditForm(
+                profile: profile,
+                onCancel: () => setState(() => _isEditing = false),
+              );
+            }
+            return _DoctorPersonalInfoSuccessWidget(profile: profile);
           },
         ),
       ),
@@ -183,6 +240,7 @@ class _DoctorPersonalInfoSuccessWidget extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           DoctorPersonalDetailsCard(profile: profile),
+          const SizedBox(height: 24),
         ],
       ),
     );

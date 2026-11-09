@@ -22,6 +22,7 @@ import 'package:tabib_app/features/doctor_flow/patients/presentation/view_model/
 import 'package:tabib_app/features/doctor_flow/patients/presentation/views/patient_appointment_details_view.dart';
 import 'package:tabib_app/features/doctor_flow/patients/presentation/views/patient_details_view.dart';
 import 'package:tabib_app/features/doctor_flow/profile/presentation/views/doc/doctor_personal_info_view.dart';
+import 'package:tabib_app/features/doctor_flow/profile/presentation/views/doc/doctor_practice_view.dart';
 import 'package:tabib_app/features/doctor_flow/reservations/presentation/view_model/create_report_view_model.dart';
 import 'package:tabib_app/features/doctor_flow/reservations/presentation/view_model/doctor_appointment_details_view_model.dart';
 import 'package:tabib_app/features/doctor_flow/reservations/presentation/views/create_report_view.dart';
@@ -106,6 +107,10 @@ class DoctorRoutes {
       case AppRoutes.doctorPersonalInfoView:
         return MaterialPageRoute(
           builder: (context) => const DoctorPersonalInfoView(),
+        );
+      case AppRoutes.doctorPracticeView:
+        return MaterialPageRoute(
+          builder: (context) => const DoctorPracticeView(),
         );
       case AppRoutes.doctorWithdrawView:
         final args = settings.arguments;

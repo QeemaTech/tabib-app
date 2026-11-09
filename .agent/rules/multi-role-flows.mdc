@@ -1,0 +1,28 @@
+---
+description: Delivery vs Restaurant flow structure, shells, and import boundaries
+globs: lib/feature/delivery_flow/**,lib/feature/restaurant_flow/**
+alwaysApply: false
+---
+
+# Multi-role flows (Delivery / Restaurant)
+
+## Flows
+- Two flows only: `delivery_flow` and `restaurant_flow`
+- Each flow has its **own** shell under `{flow}/shell/presentation/` — never one shared shell for both roles
+
+## Feature layout
+- Features live under `{flow}/{feature}/` with `data/`, `domain/`, `presentation/`
+- Presentation: `views/` (`.....View`), `widgets/` (one public widget per file), `view_model/` when needed
+- Shell is **presentation only** (bottom nav + tab-index Cubit); tab screens are **sibling** features, not nested under shell
+
+## Tabs (current)
+- Delivery: home, orders, wallet, more
+- Restaurant: home, orders, subscription, more
+
+## Boundaries
+- Never import across `delivery_flow` ↔ `restaurant_flow`
+- Shared UI/helpers go in `lib/core/`
+
+## UI conventions
+- Use `context.theme`, `CustomImageView`, `easy_localization` (`.tr()`)
+- Bottom nav icons from `Assets` active/inactive pairs via shared `AppBottomNavBar`

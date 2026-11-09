@@ -275,6 +275,11 @@
       "overlap": "فترات العمل لا يمكن أن تتداخل."
     }
   },
+  "appointment": {
+    "chatDuration": "مدة المحادثة",
+    "callDuration": "مدة المكالمة الصوتية",
+    "videoCallDuration": "مدة مكالمة الفيديو"
+  },
   "appointments": {
     "confirmed": "مؤكد",
     "specialties": "التخصصات",
@@ -536,7 +541,16 @@
       "bioAr": "النبذة التعريفية (بالعربية)",
       "bioEn": "النبذة التعريفية (بالإنجليزية)",
       "contactInfo": "بيانات التواصل",
-      "professionalInfo": "البيانات المهنية"
+      "professionalInfo": "البيانات المهنية",
+      "practiceSettings": "إعدادات الممارسة والرسوم",
+      "practiceSettingsSubtitle": "التخصصات، رسوم الاستشارات، والعيادة",
+      "consultationFees": "رسوم الاستشارات",
+      "durations": "مدد الاستشارات",
+      "online": "حالة التواجد (أونلاين)",
+      "onlineAvailable": "متاح للاستشارة الآن",
+      "offline": "غير متاح حالياً",
+      "practiceUpdateSuccess": "تم تحديث إعدادات الممارسة بنجاح",
+      "updateSuccess": "تم تحديث البيانات بنجاح"
     }
   },
   "notifications": {
