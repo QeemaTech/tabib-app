@@ -106,7 +106,11 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                         ),
                         Align(
                           alignment: Alignment.topCenter,
-                          child: CustomImageView(imagePath: AssetsManager.logo),
+                          child: CustomImageView(
+                            imagePath: AssetsManager.logo,
+                            height: 150,
+                            fit: BoxFit.contain,
+                          ),
                         ),
                         const SizedBox(height: 36),
                         Text(
@@ -134,7 +138,6 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                         const SizedBox(height: 20),
                         Row(
                           children: [
-                           
                             Expanded(
                               child: CustomTextFormField(
                                 validator: AppValidator.phone,

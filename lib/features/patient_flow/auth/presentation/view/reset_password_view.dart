@@ -89,7 +89,9 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                         ),
                         Align(
                           alignment: Alignment.topCenter,
-                          child: CustomImageView(imagePath: AssetsManager.logo),
+                          child: CustomImageView(   imagePath: AssetsManager.logo,
+                            height: 150,
+                            fit: BoxFit.contain,),
                         ),
                         const SizedBox(height: 36),
                         Text(

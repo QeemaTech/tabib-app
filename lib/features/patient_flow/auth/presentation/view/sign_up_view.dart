@@ -98,7 +98,11 @@ class _SignUpViewState extends State<SignUpView> {
                         const SizedBox(height: 32),
                         Align(
                           alignment: Alignment.topCenter,
-                          child: CustomImageView(imagePath: AssetsManager.logo),
+                          child: CustomImageView(
+                            imagePath: AssetsManager.logo,
+                            height: 150,
+                            fit: BoxFit.contain,
+                          ),
                         ),
                         const SizedBox(height: 18),
                         Text(

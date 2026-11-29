@@ -21,9 +21,7 @@ import 'firebase_options.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await EasyLocalization.ensureInitialized();
   Bloc.observer = MyBlocObserver();
   configureDependencies();
@@ -56,7 +54,7 @@ void main() async {
       supportedLocales: const [Locale('ar'), Locale('en'), Locale('so')],
       path: 'assets/translations',
       fallbackLocale: const Locale('en'),
-      startLocale: const Locale('en'),
+      startLocale: const Locale('so'),
       useOnlyLangCode: true,
       child: TabibApp(initialAppRoute: initialAppRoute),
     ),
@@ -67,8 +65,9 @@ Future<InitialAppRoute> initRouteApp() async {
   final token = await AppLocalStorage.getSecuredString(key: LocalKeys.token);
   if (token.isNotEmpty) {
     SocketIoService(token: token).connect();
-    final savedRole =
-        await AppLocalStorage.getSecuredString(key: LocalKeys.role);
+    final savedRole = await AppLocalStorage.getSecuredString(
+      key: LocalKeys.role,
+    );
     final role = savedRole.isNotEmpty ? savedRole : 'user';
     CachedUserRole.uiRole = role;
     return InitialAppRoute(route: AppRoutes.mainLayoutView, role: role);

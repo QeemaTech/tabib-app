@@ -47,7 +47,9 @@ class _RoleViewState extends State<RoleView> {
                     const SizedBox(height: 66),
                     Align(
                       alignment: Alignment.topCenter,
-                      child: CustomImageView(imagePath: AssetsManager.logo),
+                      child: CustomImageView(   imagePath: AssetsManager.logo,
+                            height: 150,
+                            fit: BoxFit.contain,),
                     ),
                     const SizedBox(height: 36),
                     Text(

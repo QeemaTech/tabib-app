@@ -25,34 +25,43 @@ class WelcomeView extends StatelessWidget {
                     top: 60,
                     child: CustomImageView(imagePath: AssetsManager.alba),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Column(
-                      spacing: 5,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        const SizedBox(height: 193),
-                        CustomImageView(imagePath: AssetsManager.logo),
-                        const SizedBox(height: 36),
-                        Text(
-                          "auth.welcome.title".tr(),
-                          style: theme.medium20.copyWith(
-                            fontWeight: FontWeight.w700,
+                  Positioned.fill(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Center(
+                        child: SingleChildScrollView(
+                          child: Column(
+                            spacing: 5,
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              CustomImageView(
+                                imagePath: AssetsManager.logo,
+                                height: 150,
+                                fit: BoxFit.contain,
+                              ),
+                              const SizedBox(height: 36),
+                              Text(
+                                "auth.welcome.title".tr(),
+                                textAlign: TextAlign.center,
+                                style: theme.medium20.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(height: 20),
+                              Text(
+                                "auth.welcome.description".tr(),
+                                textAlign: TextAlign.center,
+                                style: theme.medium16.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: theme.textColor300,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        const SizedBox(height: 20),
-                        Expanded(
-                          child: Text(
-                            "auth.welcome.description".tr(),
-                            textAlign: TextAlign.center,
-                            style: theme.medium16.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: theme.textColor300,
-                            ),
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ],

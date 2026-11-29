@@ -131,7 +131,9 @@ class _LoginViewState extends State<LoginView> {
                           Align(
                             alignment: Alignment.topCenter,
                             child: CustomImageView(
-                              imagePath: AssetsManager.logo,
+                                 imagePath: AssetsManager.logo,
+                            height: 150,
+                            fit: BoxFit.contain,
                             ),
                           ),
                           const SizedBox(height: 36),
