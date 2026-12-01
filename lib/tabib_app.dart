@@ -5,7 +5,6 @@ import 'package:tabib_app/core/localization/intl_locale.dart';
 import 'package:tabib_app/core/routes/app_routes.dart';
 import 'package:tabib_app/core/routes/initial_app_route.dart';
 import 'package:tabib_app/core/theme/app_theme/light_theme.dart';
-
 class TabibApp extends StatelessWidget {
   const TabibApp({super.key, required this.initialAppRoute});
 

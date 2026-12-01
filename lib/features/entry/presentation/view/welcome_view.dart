@@ -1,4 +1,4 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:tabib_app/core/constant/assets_manager.dart';
 import 'package:tabib_app/core/extension/app_extension.dart';
@@ -90,11 +90,11 @@ class WelcomeView extends StatelessWidget {
                   },
                   child: Text("auth.welcome.createAccountButton".tr()),
                 ),
-                TextButton(
-                  onPressed: () {},
-                  child: Text("auth.welcome.continueAsGuestButton".tr()),
-                ),
-                const SizedBox(height: 10),
+                // TextButton(
+                //   onPressed: () {},
+                //   child: Text("auth.welcome.continueAsGuestButton".tr()),
+                // ),
+                const SizedBox(height: 100),
               ],
             ),
           ],

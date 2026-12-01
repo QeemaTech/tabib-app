@@ -2,13 +2,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:tabib_app/core/app_services/sokect_io_service.dart';
-import 'package:tabib_app/core/cache_helper/app_local_storage.dart';
 import 'package:tabib_app/core/cache_helper/cached_user_role.dart';
 import 'package:tabib_app/core/extension/app_extension.dart';
 import 'package:tabib_app/core/routes/routes.dart';
 import 'package:tabib_app/core/utilities/custom_toast.dart';
-import 'package:tabib_app/features/doctor_flow/auth/presentation/view_model/auth_constants.dart';
 import 'package:tabib_app/features/doctor_flow/auth/presentation/view_model/doc/complete_doc_profile_cubit.dart';
 import 'package:tabib_app/features/doctor_flow/auth/presentation/view_model/doc/complete_doc_profile_state.dart';
 import 'package:tabib_app/features/doctor_flow/auth/presentation/widgets/doc/doctor_documents_submit_button.dart';
@@ -25,7 +22,7 @@ class CompleteDocProfileStepTwo extends StatelessWidget {
           previous.submitDocumentsState != current.submitDocumentsState,
       listener: (context, state) {
         if (state.submitDocumentsState.isLoaded) {
-          openDoctorLoginAfterOnboarding(context);
+          openDoctorShellAfterOnboarding(context);
         } else if (state.submitDocumentsState.isError) {
           CustomToast.error(
             context,
@@ -152,14 +149,11 @@ class _DocumentUploadField extends StatelessWidget {
   }
 }
 
-Future<void> openDoctorLoginAfterOnboarding(BuildContext context) async {
-  await AppLocalStorage.clearAllSecuredData();
-  SocketIoService.close();
-  CachedUserRole.uiRole = 'user';
-  if (!context.mounted) return;
+void openDoctorShellAfterOnboarding(BuildContext context) {
+  CachedUserRole.uiRole = 'doctor';
   Navigator.of(context).pushNamedAndRemoveUntil(
-    AppRoutes.loginView,
+    AppRoutes.mainLayoutView,
     (route) => false,
-    arguments: {'mode': AuthMode.login, 'role': 'doctor'},
+    arguments: 'doctor',
   );
 }

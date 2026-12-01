@@ -157,6 +157,9 @@ class PatientAuthViewModel extends Cubit<AuthState> {
     final result = await authRepo.verifyOtp(request);
     switch (result) {
       case Success<PatientVerifyOtpResponse>():
+        if (state.authMode == AuthMode.signup) {
+          await _persistSession(result.data, emitLoginLoaded: false);
+        }
         emit(state.copyWith(verifyOtpModel: BaseState.loaded(result.data)));
       case Failure<PatientVerifyOtpResponse>():
         emit(
@@ -205,7 +208,10 @@ class PatientAuthViewModel extends Cubit<AuthState> {
     }
   }
 
-  Future<void> _persistSession(PatientVerifyOtpResponse response) async {
+  Future<void> _persistSession(
+    PatientVerifyOtpResponse response, {
+    bool emitLoginLoaded = true,
+  }) async {
     final accessToken = response.data?.accessToken;
     final refreshToken = response.data?.refreshToken;
     if (accessToken != null && accessToken.isNotEmpty) {
@@ -235,7 +241,7 @@ class PatientAuthViewModel extends Cubit<AuthState> {
 
     emit(
       state.copyWith(
-        loginModel: BaseState.loaded(response),
+        loginModel: emitLoginLoaded ? BaseState.loaded(response) : null,
         role: resolvedApiRole,
       ),
     );

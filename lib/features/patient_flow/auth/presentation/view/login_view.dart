@@ -39,7 +39,7 @@ class _LoginViewState extends State<LoginView> {
       if (!mounted) return;
       final authViewModel = context.read<PatientAuthViewModel>();
       if (authViewModel.state.countryCode == null) {
-        authViewModel.setCountryCode('+39');
+        authViewModel.setCountryCode('+252');
       }
     });
   }
@@ -190,8 +190,8 @@ class _LoginViewState extends State<LoginView> {
                                             country.dialCode ?? '',
                                           );
                                     },
-                                    initialSelection: 'IT',
-                                    favorite: const ['+39', 'FR'],
+                                    initialSelection: 'so',
+                                    favorite: const ['+252', 'FR'],
                                     showOnlyCountryWhenClosed: true,
                                     alignLeft: false,
                                     padding: EdgeInsets.zero,

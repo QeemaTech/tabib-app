@@ -54,7 +54,7 @@ void main() async {
       supportedLocales: const [Locale('ar'), Locale('en'), Locale('so')],
       path: 'assets/translations',
       fallbackLocale: const Locale('en'),
-      startLocale: const Locale('so'),
+      startLocale: const Locale('en'),
       useOnlyLangCode: true,
       child: TabibApp(initialAppRoute: initialAppRoute),
     ),

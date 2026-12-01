@@ -35,7 +35,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (authViewModel.state.countryCode == null) {
-        authViewModel.setCountryCode('+39');
+        authViewModel.setCountryCode('+252');
       }
     });
   }

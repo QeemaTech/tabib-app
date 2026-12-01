@@ -32,7 +32,7 @@ class LightTheme extends AppTheme {
   @override
   ThemeData get themeData => ThemeData(
     brightness: Brightness.light,
-    fontFamily: 'Cairo',
+    fontFamily: 'Tajawal',
     scaffoldBackgroundColor: color.bgColor,
     elevatedButtonTheme: elevatedButtonTheme,
     outlinedButtonTheme: outlinedButtonTheme,

@@ -35,7 +35,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (authViewModel.state.countryCode == null) {
-        authViewModel.setCountryCode('+39');
+        authViewModel.setCountryCode('+252');
       }
     });
   }
@@ -159,8 +159,8 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                                         .read<DoctorAuthViewModel>()
                                         .setCountryCode(country.dialCode ?? '');
                                   },
-                                  initialSelection: 'IT',
-                                  favorite: const ['+39', 'FR'],
+                                  initialSelection: 'so',
+                                  favorite: const ['+252', 'FR'],
                                   showOnlyCountryWhenClosed: true,
                                   alignLeft: false,
                                   padding: EdgeInsets.zero,

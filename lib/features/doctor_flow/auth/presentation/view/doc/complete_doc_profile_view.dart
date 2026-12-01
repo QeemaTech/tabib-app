@@ -36,7 +36,7 @@ class _CompleteProfileViewState extends State<CompleteDocProfileView> {
           child: Column(
             children: [
               GestureDetector(
-                onTap: () => openDoctorLoginAfterOnboarding(context),
+                onTap: () => openDoctorShellAfterOnboarding(context),
                 child: Align(
                   alignment: AlignmentDirectional.topStart,
                   child: Text(
