@@ -131,9 +131,9 @@ class _LoginViewState extends State<LoginView> {
                           Align(
                             alignment: Alignment.topCenter,
                             child: CustomImageView(
-                                 imagePath: AssetsManager.logo,
-                            height: 150,
-                            fit: BoxFit.contain,
+                              imagePath: AssetsManager.logo,
+                              height: 150,
+                              fit: BoxFit.contain,
                             ),
                           ),
                           const SizedBox(height: 36),
@@ -162,10 +162,16 @@ class _LoginViewState extends State<LoginView> {
                           const SizedBox(height: 20),
                           Row(
                             children: [
-                             // const SizedBox(width: 10),
+                              // const SizedBox(width: 10),
                               Expanded(
                                 child: CustomTextFormField(
-                                  validator: AppValidator.phone,
+                                  validator: (v) => AppValidator.phone(
+                                    v,
+                                    context
+                                        .read<PatientAuthViewModel>()
+                                        .state
+                                        .countryCode,
+                                  ),
                                   hintText: "auth.signUp.enterPhone".tr(),
                                   controller: phoneController,
                                   textInputAction: TextInputAction.next,
@@ -184,6 +190,15 @@ class _LoginViewState extends State<LoginView> {
                                     flagWidth: 16,
                                     showFlag: true,
                                     onChanged: (country) {
+                                      WidgetsBinding.instance
+                                          .addPostFrameCallback((_) {
+                                            if (mounted &&
+                                                phoneController
+                                                    .text
+                                                    .isNotEmpty) {
+                                              _formKey.currentState?.validate();
+                                            }
+                                          });
                                       context
                                           .read<PatientAuthViewModel>()
                                           .setCountryCode(

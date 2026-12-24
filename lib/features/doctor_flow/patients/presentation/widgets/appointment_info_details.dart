@@ -25,7 +25,7 @@ class AppointmentInfoDetails extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: theme.textColor100.withOpacity(0.1),
+        color: theme.textColor100.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(

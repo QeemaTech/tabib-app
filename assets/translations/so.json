@@ -593,7 +593,8 @@
     "missed": "Wicitaan lumay",
     "ringing": "Wuu dhacayaa...",
     "declined": "Wicitaanka waa la diiday",
-    "noAnswer": "Jawaab ma jirto"
+    "noAnswer": "Jawaab ma jirto",
+    "timeUp": "Waqtiga wacitaanku wuu dhammaaday"
   },
   "reservations": {
     "title": "Ballamaha",
@@ -700,7 +701,8 @@
     },
     "phone": {
       "required": "Lambarka taleefanka waa loo baahan yahay",
-      "invalid": "Fadlan geli lambar taleefan sax ah"
+      "invalid": "Fadlan geli lambar taleefan sax ah",
+      "invalidForCountry": "Lambarka taleefanku ma ahan mid sax ah dalka la doortay"
     },
     "name": {
       "required": "Magaca waa loo baahan yahay",
@@ -711,7 +713,9 @@
     },
     "otp": {
       "required": "Koodhka waa loo baahan yahay",
-      "minLength": "Koodhku waa inuu ahaadaa ugu yaraan 5 lambar"
+      "minLength": "Koodhku waa inuu ahaadaa ugu yaraan 5 lambar",
+      "exactLength": "Koodhku waa inuu ahaadaa {} lambar oo kaliya",
+      "digitsOnly": "Koodhku waa inuu ka koobnaadaa lambaro keliya"
     },
     "city": {
       "required": "Magaalada waa loo baahan yahay"

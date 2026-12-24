@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:pinput/pinput.dart';
 import 'package:tabib_app/core/extension/app_extension.dart';
 
@@ -8,17 +9,28 @@ class OTPWidget extends StatelessWidget {
     required this.hasError,
     required this.isLoading,
     required this.onCompleted,
+    this.onChanged,
+    this.controller,
+    this.errorText,
   });
 
   final bool hasError;
   final bool isLoading;
   final void Function(String)? onCompleted;
+  final void Function(String)? onChanged;
+  final TextEditingController? controller;
+  final String? errorText;
 
   @override
   Widget build(BuildContext context) {
-    final theme =context.appTheme;
+    final theme = context.appTheme;
     return Pinput(
       length: 6,
+      controller: controller,
+      onChanged: onChanged,
+      forceErrorState: hasError,
+      errorText: errorText,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       defaultPinTheme: PinTheme(
         height: 50,
         width: 68,

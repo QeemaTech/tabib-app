@@ -106,9 +106,11 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                         ),
                         Align(
                           alignment: Alignment.topCenter,
-                          child: CustomImageView(   imagePath: AssetsManager.logo,
+                          child: CustomImageView(
+                            imagePath: AssetsManager.logo,
                             height: 150,
-                            fit: BoxFit.contain,),
+                            fit: BoxFit.contain,
+                          ),
                         ),
                         const SizedBox(height: 36),
                         Text(
@@ -136,10 +138,15 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                         const SizedBox(height: 20),
                         Row(
                           children: [
-                          
                             Expanded(
                               child: CustomTextFormField(
-                                validator: AppValidator.phone,
+                                validator: (v) => AppValidator.phone(
+                                  v,
+                                  context
+                                      .read<PatientAuthViewModel>()
+                                      .state
+                                      .countryCode,
+                                ),
                                 hintText: 'auth.signUp.enterPhone'.tr(),
                                 controller: phoneController,
                                 padding: const EdgeInsets.only(
@@ -154,11 +161,18 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                                   flagWidth: 16,
                                   showFlag: true,
                                   onChanged: (country) {
+                                    WidgetsBinding.instance
+                                        .addPostFrameCallback((_) {
+                                          if (mounted &&
+                                              phoneController.text.isNotEmpty) {
+                                            _formKey.currentState?.validate();
+                                          }
+                                        });
                                     context
                                         .read<PatientAuthViewModel>()
                                         .setCountryCode(country.dialCode ?? '');
                                   },
-                                  initialSelection: 'IT',
+                                  initialSelection: 'so',
                                   favorite: const ['+39', 'FR'],
                                   showOnlyCountryWhenClosed: true,
                                   alignLeft: false,

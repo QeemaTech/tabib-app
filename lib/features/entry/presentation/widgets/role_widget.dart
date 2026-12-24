@@ -1,4 +1,4 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:tabib_app/core/constant/assets_manager.dart';
 import 'package:tabib_app/core/extension/app_extension.dart';
@@ -54,8 +54,8 @@ class _RoleSelectionScreenState extends State<RoleSelectionWidget> {
         context.appTheme; // Use theme colors instead of hardcoded values
     final Color primaryBlue = theme.primaryColor;
     final Color textGrey = theme.textColor300;
-    final Color activeBgColor = theme.primaryColor.withOpacity(0.06);
-    final Color inactiveBorderColor = theme.textColor200.withOpacity(0.3);
+    final Color activeBgColor = theme.primaryColor.withValues(alpha: 0.06);
+    final Color inactiveBorderColor = theme.textColor200.withValues(alpha: 0.3);
 
     return GestureDetector(
       onTap: () {
@@ -91,7 +91,7 @@ class _RoleSelectionScreenState extends State<RoleSelectionWidget> {
                       fontSize: 20.0,
                       color: isSelected
                           ? primaryBlue
-                          : textGrey.withOpacity(0.9),
+                          : textGrey.withValues(alpha: 0.9),
                     ),
                   ),
                   const SizedBox(height: 6.0),
@@ -100,7 +100,7 @@ class _RoleSelectionScreenState extends State<RoleSelectionWidget> {
                     style: theme.medium13.copyWith(
                       fontSize: 14.0,
                       color: isSelected
-                          ? primaryBlue.withOpacity(0.7)
+                          ? primaryBlue.withValues(alpha: 0.7)
                           : textGrey,
                     ),
                   ),
@@ -110,7 +110,7 @@ class _RoleSelectionScreenState extends State<RoleSelectionWidget> {
 
             Icon(
               Icons.arrow_forward,
-              color: isSelected ? primaryBlue.withOpacity(0.7) : textGrey,
+              color: isSelected ? primaryBlue.withValues(alpha: 0.7) : textGrey,
             ),
           ],
         ),

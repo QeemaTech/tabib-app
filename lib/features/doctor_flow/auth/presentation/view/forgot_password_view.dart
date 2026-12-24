@@ -140,7 +140,13 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                           children: [
                             Expanded(
                               child: CustomTextFormField(
-                                // validator: AppValidator.phone,
+                                validator: (v) => AppValidator.phone(
+                                  v,
+                                  context
+                                      .read<DoctorAuthViewModel>()
+                                      .state
+                                      .countryCode,
+                                ),
                                 hintText: 'auth.signUp.enterPhone'.tr(),
                                 controller: phoneController,
                                 padding: const EdgeInsets.only(
@@ -155,6 +161,13 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                                   flagWidth: 16,
                                   showFlag: true,
                                   onChanged: (country) {
+                                    WidgetsBinding.instance
+                                        .addPostFrameCallback((_) {
+                                          if (mounted &&
+                                              phoneController.text.isNotEmpty) {
+                                            _formKey.currentState?.validate();
+                                          }
+                                        });
                                     context
                                         .read<DoctorAuthViewModel>()
                                         .setCountryCode(country.dialCode ?? '');

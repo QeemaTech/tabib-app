@@ -26,6 +26,11 @@ extension EndCallDataResponseMapper on EndCallDataResponse {
       status: status ?? '',
       startedAt: startedAt ?? '',
       durationSeconds: durationSeconds ?? 0,
+      token: token,
+      appId: appId,
+      uid: uid,
+      expiresAt: expiresAt,
+      remainingSeconds: remainingSeconds,
     );
   }
 }

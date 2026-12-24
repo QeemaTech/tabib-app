@@ -98,9 +98,11 @@ class _SignUpViewState extends State<SignUpView> {
                         const SizedBox(height: 32),
                         Align(
                           alignment: Alignment.topCenter,
-                          child: CustomImageView(   imagePath: AssetsManager.logo,
+                          child: CustomImageView(
+                            imagePath: AssetsManager.logo,
                             height: 150,
-                            fit: BoxFit.contain,),
+                            fit: BoxFit.contain,
+                          ),
                         ),
                         const SizedBox(height: 18),
                         Text(
@@ -126,10 +128,15 @@ class _SignUpViewState extends State<SignUpView> {
                         ),
                         Row(
                           children: [
-                      
                             Expanded(
                               child: CustomTextFormField(
-                                validator: AppValidator.phone,
+                                validator: (v) => AppValidator.phone(
+                                  v,
+                                  context
+                                      .read<DoctorAuthViewModel>()
+                                      .state
+                                      .countryCode,
+                                ),
                                 hintText: "auth.signUp.enterPhone".tr(),
                                 controller: phoneController,
                                 padding: const EdgeInsets.only(
@@ -144,6 +151,13 @@ class _SignUpViewState extends State<SignUpView> {
                                   flagWidth: 16,
                                   showFlag: true,
                                   onChanged: (country) {
+                                    WidgetsBinding.instance
+                                        .addPostFrameCallback((_) {
+                                          if (mounted &&
+                                              phoneController.text.isNotEmpty) {
+                                            _formKey.currentState?.validate();
+                                          }
+                                        });
                                     context
                                         .read<DoctorAuthViewModel>()
                                         .setCountryCode(country.dialCode ?? '');

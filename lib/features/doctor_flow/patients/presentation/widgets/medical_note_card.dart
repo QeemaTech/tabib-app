@@ -20,7 +20,7 @@ class MedicalNoteCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFFFFF9EE),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFFFE0A3).withOpacity(0.5)),
+        border: Border.all(color: const Color(0xFFFFE0A3).withValues(alpha: 0.5)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,

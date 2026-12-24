@@ -35,7 +35,10 @@ class _CompleteProfileViewState extends State<CompleteUserProfileView> {
   @override
   Widget build(BuildContext context) {
     final theme = context.appTheme;
-    return BlocBuilder<CompletePatientProfileViewModel, CompletePatientProfileState>(
+    return BlocBuilder<
+      CompletePatientProfileViewModel,
+      CompletePatientProfileState
+    >(
       builder: (context, state) {
         return Scaffold(
           body: SafeArea(

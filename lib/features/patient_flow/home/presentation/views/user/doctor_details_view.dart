@@ -6,7 +6,6 @@ import 'package:tabib_app/core/extension/app_extension.dart';
 import 'package:tabib_app/core/utilities/custom_text_form_filed.dart';
 import 'package:tabib_app/core/utilities/custom_toast.dart';
 import 'package:tabib_app/core/widgets/calendar_section.dart';
-import 'package:tabib_app/features/patient_flow/auth/presentation/widgets/drop_down_menu.dart';
 import 'package:tabib_app/features/patient_flow/home/domain/entities/doctor_details_entity.dart';
 import 'package:tabib_app/features/patient_flow/home/domain/entities/doctor_specialty_entity.dart';
 import 'package:tabib_app/features/patient_flow/home/presentation/view_model/doctor_details_state.dart';

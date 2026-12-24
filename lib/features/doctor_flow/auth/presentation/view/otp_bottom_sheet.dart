@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tabib_app/core/extension/app_extension.dart';
 import 'package:tabib_app/core/routes/routes.dart';
+import 'package:tabib_app/core/utilities/app_validator.dart';
 import 'package:tabib_app/core/utilities/custom_toast.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/request/send_otp_request.dart';
 import 'package:tabib_app/features/doctor_flow/auth/data/models/request/verify_otp_request.dart';
@@ -35,6 +36,8 @@ class _OtpBottomSheetState extends State<OtpBottomSheet> {
   late int _resendAfter;
   late int _remainingTime;
   String _otpCode = '';
+  String? _otpError;
+  final TextEditingController _otpController = TextEditingController();
 
   bool get _isReset => widget.purpose == OtpPurpose.passwordReset;
 
@@ -93,11 +96,16 @@ class _OtpBottomSheetState extends State<OtpBottomSheet> {
   @override
   void dispose() {
     _timer?.cancel();
+    _otpController.dispose();
     super.dispose();
   }
 
   void _verify(BuildContext context) {
-    if (_otpCode.length != 6) return;
+    final error = AppValidator.otp(_otpCode);
+    if (error != null) {
+      setState(() => _otpError = error);
+      return;
+    }
     final authViewModel = context.read<DoctorAuthViewModel>();
     final authState = authViewModel.state;
     if (_isReset) {
@@ -199,6 +207,7 @@ class _OtpBottomSheetState extends State<OtpBottomSheet> {
                 context,
                 state.verifyResetCodeModel.errorMessage ?? '',
               );
+              _otpController.clear();
             }
             if (state.verifyResetCodeModel.isLoaded) {
               _onResetVerified(context);
@@ -217,6 +226,7 @@ class _OtpBottomSheetState extends State<OtpBottomSheet> {
         if (previous.verifyOtpModel != state.verifyOtpModel &&
             state.verifyOtpModel.isError) {
           CustomToast.error(context, state.verifyOtpModel.errorMessage ?? '');
+          _otpController.clear();
         }
         if (previous.verifyOtpModel != state.verifyOtpModel &&
             state.verifyOtpModel.isLoaded) {
@@ -275,10 +285,21 @@ class _OtpBottomSheetState extends State<OtpBottomSheet> {
                 },
               ),
               OTPWidget(
+                controller: _otpController,
                 onCompleted: (pin) {
-                  setState(() => _otpCode = pin);
+                  setState(() {
+                    _otpCode = pin;
+                    _otpError = null;
+                  });
                 },
-                hasError: false,
+                onChanged: (pin) {
+                  setState(() {
+                    _otpCode = pin;
+                    _otpError = null;
+                  });
+                },
+                errorText: _otpError,
+                hasError: _otpError != null,
                 isLoading: false,
               ),
               const SizedBox(height: 24),

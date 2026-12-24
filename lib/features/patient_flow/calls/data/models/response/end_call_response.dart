@@ -37,6 +37,14 @@ class EndCallDataResponse {
   final String? startedAt;
   @JsonKey(name: 'token', fromJson: readJsonString)
   final String? token;
+  @JsonKey(name: 'appId', fromJson: readJsonString)
+  final String? appId;
+  @JsonKey(name: 'uid')
+  final int? uid;
+  @JsonKey(name: 'expiresAt')
+  final int? expiresAt;
+  @JsonKey(name: 'remainingSeconds')
+  final int? remainingSeconds;
   @JsonKey(name: 'durationSeconds')
   final int? durationSeconds;
 
@@ -48,6 +56,10 @@ class EndCallDataResponse {
     this.status,
     this.startedAt,
     this.token,
+    this.appId,
+    this.uid,
+    this.expiresAt,
+    this.remainingSeconds,
     this.durationSeconds,
   });
 

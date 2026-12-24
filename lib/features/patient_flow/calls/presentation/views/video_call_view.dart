@@ -12,6 +12,14 @@ import 'package:tabib_app/features/patient_flow/calls/presentation/widgets/local
 import 'package:tabib_app/features/patient_flow/calls/presentation/widgets/remote_video_surface.dart';
 import 'package:tabib_app/features/patient_flow/calls/presentation/widgets/voice_call_avatar.dart';
 
+/// `mm:ss` countdown of the remaining call-duration budget.
+String _formatRemaining(int seconds) {
+  final safe = seconds < 0 ? 0 : seconds;
+  final minutes = safe ~/ 60;
+  final secs = safe % 60;
+  return '${minutes.toString().padLeft(2, '0')}:${secs.toString().padLeft(2, '0')}';
+}
+
 class VideoCallView extends StatelessWidget {
   const VideoCallView({super.key});
 
@@ -137,6 +145,9 @@ class _VideoCallSuccessWidget extends StatelessWidget {
       builder: (context, state) {
         final status = state.phase == CallPhase.ringing
             ? 'calls.ringing'.tr()
+            : (state.phase == CallPhase.inCall &&
+                  state.remainingSeconds != null)
+            ? _formatRemaining(state.remainingSeconds!)
             : state.remoteUid != null
             ? 'calls.connected'.tr()
             : 'calls.waitingPeer'.tr();

@@ -37,7 +37,7 @@ class OnboardingDropdownField extends StatelessWidget {
         ],
       ),
       child: DropdownButtonFormField<String>(
-        value: selectedValue,
+        initialValue: selectedValue,
         hint: Text(
           hintText,
           style: theme.medium16.copyWith(

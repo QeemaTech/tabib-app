@@ -24,7 +24,7 @@ class DetailsSection extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: Colors.black.withValues(alpha: 0.02),
             blurRadius: 5,
             offset: const Offset(0, 2),
           ),
@@ -40,7 +40,7 @@ class DetailsSection extends StatelessWidget {
                 title,
                 style: theme.bold18.copyWith(fontSize: 16, color: theme.textColor100),
               ),
-              if (titleTrailing != null) titleTrailing!,
+              ?titleTrailing,
             ],
           ),
           const SizedBox(height: 12),

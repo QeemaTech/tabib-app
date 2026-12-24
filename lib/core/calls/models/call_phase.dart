@@ -12,4 +12,8 @@ abstract final class CallEndReason {
   static const String rejected = 'REJECTED';
   static const String noAnswer = 'NO_ANSWER';
   static const String cancelled = 'CANCELLED';
+
+  /// The appointment's call-duration budget ran out mid-call, so the app
+  /// ended it on its own.
+  static const String timeUp = 'TIME_UP';
 }

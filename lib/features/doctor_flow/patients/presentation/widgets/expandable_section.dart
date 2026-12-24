@@ -38,10 +38,10 @@ class _ExpandableSectionState extends State<ExpandableSection> {
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: theme.textColor100.withOpacity(0.2)),
+        border: Border.all(color: theme.textColor100.withValues(alpha: 0.2)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: Colors.black.withValues(alpha: 0.02),
             blurRadius: 8,
             offset: const Offset(0, 4),
           ),
@@ -88,7 +88,7 @@ class _ExpandableSectionState extends State<ExpandableSection> {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: theme.textColor100.withOpacity(0.05),
+                  color: theme.textColor100.withValues(alpha: 0.05),
                   borderRadius: const BorderRadius.only(
                     bottomLeft: Radius.circular(16),
                     bottomRight: Radius.circular(16),

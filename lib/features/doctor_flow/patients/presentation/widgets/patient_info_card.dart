@@ -24,10 +24,10 @@ class PatientInfoCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: theme.whiteColor,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: theme.textColor100.withOpacity(0.2)),
+        border: Border.all(color: theme.textColor100.withValues(alpha: 0.2)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),

@@ -130,7 +130,13 @@ class _SignUpViewState extends State<SignUpView> {
                           children: [
                             Expanded(
                               child: CustomTextFormField(
-                                //   validator: AppValidator.phone,
+                                validator: (v) => AppValidator.phone(
+                                  v,
+                                  context
+                                      .read<PatientAuthViewModel>()
+                                      .state
+                                      .countryCode,
+                                ),
                                 hintText: "auth.signUp.enterPhone".tr(),
                                 controller: phoneController,
                                 padding: const EdgeInsets.only(
@@ -145,6 +151,13 @@ class _SignUpViewState extends State<SignUpView> {
                                   flagWidth: 16,
                                   showFlag: true,
                                   onChanged: (country) {
+                                    WidgetsBinding.instance
+                                        .addPostFrameCallback((_) {
+                                          if (mounted &&
+                                              phoneController.text.isNotEmpty) {
+                                            _formKey.currentState?.validate();
+                                          }
+                                        });
                                     context
                                         .read<PatientAuthViewModel>()
                                         .setCountryCode(country.dialCode ?? '');

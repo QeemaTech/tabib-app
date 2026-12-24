@@ -1,10 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:tabib_app/core/extension/app_extension.dart';
-import 'package:tabib_app/core/utilities/custom_image_view.dart';
 import 'package:tabib_app/features/doctor_flow/home/presentation/widgets/custom_app_bar_profile.dart';
 
-import '../../../../../core/constant/assets_manager.dart';
 import 'avilable_doc.dart';
 
 class MeetingSection extends StatelessWidget {

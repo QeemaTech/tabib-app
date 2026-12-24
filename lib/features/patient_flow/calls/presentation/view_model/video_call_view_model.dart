@@ -38,6 +38,10 @@ class PatientVideoCallViewModel extends Cubit<VideoCallState> {
   String? _channelName;
   bool _ended = false;
 
+  /// Appointment call-duration budget (seconds) from the start response.
+  int? _remainingSeconds;
+  Timer? _budgetTimer;
+
   /// `true` when this user is answering (opened from the ringing screen).
   bool _isIncoming = false;
   StreamSubscription<CallEvent>? _callEvents;
@@ -113,6 +117,7 @@ class PatientVideoCallViewModel extends Cubit<VideoCallState> {
 
     _callId = session.id;
     _channelName = session.channelName;
+    _remainingSeconds = session.remainingSeconds;
 
     // Hung up while the start request was in flight: don't leave the other
     // phone ringing (caller) or the answered call open (receiver).
@@ -126,17 +131,33 @@ class PatientVideoCallViewModel extends Cubit<VideoCallState> {
     }
     _listenForCallEvents(session.id);
 
-    final tokenResult = await callsRepo.getAgoraToken(
-      channelName: session.channelName,
-    );
-    if (tokenResult case Failure<AgoraTokenEntity>()) {
-      emit(
-        state.copyWith(connectState: BaseState.error(tokenResult.errorMessage)),
+    // §4.1: the start-call response already carries the Agora join data
+    // (appId / token / uid / channelName), so join straight from it. Only
+    // fall back to a separate token request if the response didn't include it.
+    AgoraTokenEntity tokenData;
+    if (session.hasAgoraJoinData) {
+      tokenData = AgoraTokenEntity(
+        token: session.token ?? '',
+        channelName: session.channelName,
+        appId: session.appId ?? '',
+        expiresAt: session.expiresAt?.toString() ?? '',
+        uid: session.uid,
       );
-      return;
+    } else {
+      final tokenResult = await callsRepo.getAgoraToken(
+        channelName: session.channelName,
+      );
+      if (tokenResult case Failure<AgoraTokenEntity>()) {
+        emit(
+          state.copyWith(
+            connectState: BaseState.error(tokenResult.errorMessage),
+          ),
+        );
+        return;
+      }
+      tokenData = (tokenResult as Success<AgoraTokenEntity>).data;
     }
 
-    final tokenData = (tokenResult as Success<AgoraTokenEntity>).data;
     if (tokenData.token.isEmpty ||
         tokenData.appId.isEmpty ||
         tokenData.channelName.isEmpty) {
@@ -217,7 +238,7 @@ class PatientVideoCallViewModel extends Cubit<VideoCallState> {
 
   /// Hang-up button. Before an answer this is a **cancel** (so the other
   /// phone stops ringing at once); after, a normal end.
-  Future<void> endCall() async {
+  Future<void> endCall({String reason = CallEndReason.none}) async {
     if (_ended || state.isEnding) return;
     if (_isOutgoingUnanswered) return _cancelOutgoing();
 
@@ -242,6 +263,7 @@ class PatientVideoCallViewModel extends Cubit<VideoCallState> {
           endedSession: session,
           errorMessage: error,
           phase: CallPhase.ended,
+          endReason: reason,
         ),
       );
     }
@@ -283,6 +305,38 @@ class PatientVideoCallViewModel extends Cubit<VideoCallState> {
     _ringTimer = null;
     _inCallSince ??= DateTime.now();
     emit(state.copyWith(phase: CallPhase.inCall));
+    _startBudgetTimer();
+  }
+
+  /// Counts the appointment's remaining call-duration budget down each second
+  /// and ends the call on its own when it hits zero. No-op when the backend
+  /// didn't send a budget.
+  void _startBudgetTimer() {
+    _budgetTimer?.cancel();
+    final total = _remainingSeconds;
+    if (total == null || total <= 0) return;
+    var left = total;
+    if (!isClosed) emit(state.copyWith(remainingSeconds: left));
+    _budgetTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (_ended || isClosed) {
+        timer.cancel();
+        return;
+      }
+      left -= 1;
+      if (left <= 0) {
+        timer.cancel();
+        _budgetTimer = null;
+        if (!isClosed) emit(state.copyWith(remainingSeconds: 0));
+        _endByBudget();
+        return;
+      }
+      emit(state.copyWith(remainingSeconds: left));
+    });
+  }
+
+  Future<void> _endByBudget() async {
+    if (_ended || state.isEnding) return;
+    await endCall(reason: CallEndReason.timeUp);
   }
 
   /// The server already closed the call (declined / no answer / peer hung
@@ -327,6 +381,8 @@ class PatientVideoCallViewModel extends Cubit<VideoCallState> {
   void _stopWatching() {
     _ringTimer?.cancel();
     _ringTimer = null;
+    _budgetTimer?.cancel();
+    _budgetTimer = null;
     _callEvents?.cancel();
     _callEvents = null;
   }

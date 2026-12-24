@@ -593,7 +593,8 @@
     "missed": "Missed call",
     "ringing": "Ringing...",
     "declined": "Call declined",
-    "noAnswer": "No answer"
+    "noAnswer": "No answer",
+    "timeUp": "Call time is up"
   },
   "reservations": {
     "title": "Reservations",
@@ -700,7 +701,8 @@
     },
     "phone": {
       "required": "Phone number is required",
-      "invalid": "Please enter a valid phone number"
+      "invalid": "Please enter a valid phone number",
+      "invalidForCountry": "Phone number is not valid for the selected country"
     },
     "name": {
       "required": "Name is required",
@@ -711,7 +713,9 @@
     },
     "otp": {
       "required": "OTP is required",
-      "minLength": "OTP must be at least 5 digits"
+      "minLength": "OTP must be at least 5 digits",
+      "exactLength": "Code must be exactly {} digits",
+      "digitsOnly": "Code must contain digits only"
     },
     "city": {
       "required": "City is required"

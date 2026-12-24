@@ -37,11 +37,9 @@ abstract class ApiModule {
     return TalkerDioLogger(
       settings: const TalkerDioLoggerSettings(
         printRequestHeaders: true,
-        printResponseMessage: true,
-        printErrorMessage: true,
+        printErrorMessage: false,
         printRequestData: true,
         printResponseData: true,
-        printErrorData: true
       ),
     );
   }

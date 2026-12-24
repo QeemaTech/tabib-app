@@ -22,6 +22,10 @@ class VideoCallState extends Equatable {
   /// Why it ended (`CallEndReason`). Empty for a normal hang-up.
   final String endReason;
 
+  /// Live countdown of the appointment's remaining call-duration budget,
+  /// in seconds, while `inCall`. `null` when the backend didn't send one.
+  final int? remainingSeconds;
+
   const VideoCallState({
     this.connectState = const BaseState(requestState: RequestState.init),
     this.callType = 'VIDEO',
@@ -36,6 +40,7 @@ class VideoCallState extends Equatable {
     this.errorMessage,
     this.phase = CallPhase.connecting,
     this.endReason = CallEndReason.none,
+    this.remainingSeconds,
   });
 
   bool get isVideo => callType.toUpperCase() == 'VIDEO';
@@ -56,6 +61,7 @@ class VideoCallState extends Equatable {
     bool clearError = false,
     CallPhase? phase,
     String? endReason,
+    int? remainingSeconds,
   }) {
     return VideoCallState(
       connectState: connectState ?? this.connectState,
@@ -71,6 +77,7 @@ class VideoCallState extends Equatable {
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
       phase: phase ?? this.phase,
       endReason: endReason ?? this.endReason,
+      remainingSeconds: remainingSeconds ?? this.remainingSeconds,
     );
   }
 
@@ -89,5 +96,6 @@ class VideoCallState extends Equatable {
         errorMessage,
         phase,
         endReason,
+        remainingSeconds,
       ];
 }

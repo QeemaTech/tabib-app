@@ -30,9 +30,11 @@ class CallEndedSheet extends StatelessWidget {
     final title = switch (reason) {
       CallEndReason.rejected => 'calls.declined',
       CallEndReason.noAnswer => 'calls.noAnswer',
+      CallEndReason.timeUp => 'calls.timeUp',
       _ => 'calls.callEnded',
     };
-    final showDuration = reason == CallEndReason.none;
+    final showDuration =
+        reason == CallEndReason.none || reason == CallEndReason.timeUp;
 
     return Container(
       width: double.infinity,

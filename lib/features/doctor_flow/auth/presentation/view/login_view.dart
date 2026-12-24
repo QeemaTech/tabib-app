@@ -164,7 +164,13 @@ class _LoginViewState extends State<LoginView> {
                             children: [
                               Expanded(
                                 child: CustomTextFormField(
-                                  //     validator: AppValidator.phone,
+                                  validator: (v) => AppValidator.phone(
+                                    v,
+                                    context
+                                        .read<DoctorAuthViewModel>()
+                                        .state
+                                        .countryCode,
+                                  ),
                                   hintText: "auth.signUp.enterPhone".tr(),
                                   controller: phoneController,
                                   textInputAction: TextInputAction.next,
@@ -183,6 +189,15 @@ class _LoginViewState extends State<LoginView> {
                                     flagWidth: 16,
                                     showFlag: true,
                                     onChanged: (country) {
+                                      WidgetsBinding.instance
+                                          .addPostFrameCallback((_) {
+                                            if (mounted &&
+                                                phoneController
+                                                    .text
+                                                    .isNotEmpty) {
+                                              _formKey.currentState?.validate();
+                                            }
+                                          });
                                       context
                                           .read<DoctorAuthViewModel>()
                                           .setCountryCode(
