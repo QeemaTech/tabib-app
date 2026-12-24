@@ -549,6 +549,22 @@ abstract class ApiClient {
   @POST(EndPoint.endCall)
   Future<PatientEndCallResponse> endPatientCall(@Path('callId') String callId);
 
+  @POST(EndPoint.rejectCall)
+  Future<DoctorEndCallResponse> rejectDoctorCall(@Path('callId') String callId);
+
+  @POST(EndPoint.rejectCall)
+  Future<PatientEndCallResponse> rejectPatientCall(
+    @Path('callId') String callId,
+  );
+
+  @POST(EndPoint.cancelCall)
+  Future<DoctorEndCallResponse> cancelDoctorCall(@Path('callId') String callId);
+
+  @POST(EndPoint.cancelCall)
+  Future<PatientEndCallResponse> cancelPatientCall(
+    @Path('callId') String callId,
+  );
+
   @GET(EndPoint.patientNotifications)
   Future<PatientNotificationsResponse> getPatientNotifications({
     @Query('page') required int page,

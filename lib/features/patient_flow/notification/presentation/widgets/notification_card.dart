@@ -11,6 +11,9 @@ class NotificationCard extends StatelessWidget {
   final bool isRead;
   final VoidCallback? onTap;
 
+  /// `type: call.missed`: shows a missed-call icon instead of the bell.
+  final bool isMissedCall;
+
   const NotificationCard({
     super.key,
     required this.title,
@@ -18,6 +21,7 @@ class NotificationCard extends StatelessWidget {
     required this.time,
     this.isRead = false,
     this.onTap,
+    this.isMissedCall = false,
   });
 
   @override
@@ -74,7 +78,10 @@ class NotificationCard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            CustomImageView(imagePath: AssetsManager.activeNotification),
+            if (isMissedCall)
+              const Icon(Icons.phone_missed, color: Color(0xFFE53935), size: 28)
+            else
+              CustomImageView(imagePath: AssetsManager.activeNotification),
           ],
         ),
       ),

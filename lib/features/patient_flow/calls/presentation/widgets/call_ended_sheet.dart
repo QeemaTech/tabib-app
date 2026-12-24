@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:tabib_app/core/calls/models/call_phase.dart';
 import 'package:tabib_app/core/extension/app_extension.dart';
 import 'package:tabib_app/features/patient_flow/calls/domain/entities/call_session_entity.dart';
 
@@ -7,10 +8,15 @@ class CallEndedSheet extends StatelessWidget {
   final CallSessionEntity session;
   final VoidCallback onDone;
 
+  /// `CallEndReason`: declined / no answer get their own title and no
+  /// duration (the call never connected).
+  final String reason;
+
   const CallEndedSheet({
     super.key,
     required this.session,
     required this.onDone,
+    this.reason = CallEndReason.none,
   });
 
   @override
@@ -20,6 +26,13 @@ class CallEndedSheet extends StatelessWidget {
     final seconds = session.durationSeconds % 60;
     final durationLabel =
         '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
+
+    final title = switch (reason) {
+      CallEndReason.rejected => 'calls.declined',
+      CallEndReason.noAnswer => 'calls.noAnswer',
+      _ => 'calls.callEnded',
+    };
+    final showDuration = reason == CallEndReason.none;
 
     return Container(
       width: double.infinity,
@@ -32,14 +45,16 @@ class CallEndedSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'calls.callEnded'.tr(),
+            title.tr(),
             style: theme.bold18.copyWith(color: theme.textColor600),
           ),
-          const SizedBox(height: 8),
-          Text(
-            'calls.duration'.tr(args: [durationLabel]),
-            style: theme.regular14.copyWith(color: theme.textColor300),
-          ),
+          if (showDuration) ...[
+            const SizedBox(height: 8),
+            Text(
+              'calls.duration'.tr(args: [durationLabel]),
+              style: theme.regular14.copyWith(color: theme.textColor300),
+            ),
+          ],
           const SizedBox(height: 24),
           SizedBox(
             width: double.infinity,

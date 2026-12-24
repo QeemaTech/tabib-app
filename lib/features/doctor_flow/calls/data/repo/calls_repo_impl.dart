@@ -52,7 +52,20 @@ class DoctorCallsRepoImpl implements DoctorCallsRepo {
 
   @override
   Future<Result<CallSessionEntity>> endCall({required String callId}) async {
-    final response = await dataSource.endCall(callId: callId);
+    return _toSession(await dataSource.endCall(callId: callId));
+  }
+
+  @override
+  Future<Result<CallSessionEntity>> rejectCall({required String callId}) async {
+    return _toSession(await dataSource.rejectCall(callId: callId));
+  }
+
+  @override
+  Future<Result<CallSessionEntity>> cancelCall({required String callId}) async {
+    return _toSession(await dataSource.cancelCall(callId: callId));
+  }
+
+  Result<CallSessionEntity> _toSession(Result<DoctorEndCallResponse> response) {
     switch (response) {
       case Success<DoctorEndCallResponse>():
         return Success(response.data.toEntity());

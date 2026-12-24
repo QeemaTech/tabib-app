@@ -5,6 +5,8 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:tabib_app/core/cache_helper/app_local_storage.dart';
 import 'package:tabib_app/core/cache_helper/local_keys.dart';
+import 'package:tabib_app/core/calls/call_event_bus.dart';
+import 'package:tabib_app/core/calls/models/call_event.dart';
 import 'package:tabib_app/core/services/local_notification_service.dart';
 
 class FcmService {
@@ -91,6 +93,14 @@ class FcmService {
     await _messaging.setAutoInitEnabled(true);
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
+      // Call signals are data-only (no `notification`), so the code below
+      // would drop them. Hand them to the bus (deduped against the socket).
+      final callEvent = CallEvent.fromFcm(message.data);
+      if (callEvent != null) {
+        CallEventBus.instance.add(callEvent);
+        return;
+      }
+
       final title = message.notification?.title;
       final body = message.notification?.body;
 

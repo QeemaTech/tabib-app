@@ -57,6 +57,7 @@ class NotificationList extends StatelessWidget {
               description: item.body,
               time: _formatSentAt(item.sentAt, context.locale.languageCode),
               isRead: item.isRead,
+              isMissedCall: item.type == 'call.missed',
               onTap: () => _onTap(context, item),
             );
           },

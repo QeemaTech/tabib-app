@@ -29,4 +29,5 @@ class AppRoutes {
   static const String appointmentDetailsView = "appointmentDetailsView";
   static const String patientInvoicesView = "patientInvoicesView";
   static const String videoCallView = "videoCallView";
+  static const String incomingCallView = "incomingCallView";
 }

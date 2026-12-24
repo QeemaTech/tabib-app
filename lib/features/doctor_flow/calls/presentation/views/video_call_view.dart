@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tabib_app/core/calls/models/call_phase.dart';
 import 'package:tabib_app/core/extension/app_extension.dart';
 import 'package:tabib_app/features/doctor_flow/calls/presentation/view_model/video_call_state.dart';
 import 'package:tabib_app/features/doctor_flow/calls/presentation/view_model/video_call_view_model.dart';
@@ -23,12 +24,18 @@ class VideoCallView extends StatelessWidget {
       listener: (context, state) {
         final session = state.endedSession;
         if (session == null) return;
+        // This user cancelled before an answer: nothing to summarise.
+        if (state.endReason == CallEndReason.cancelled) {
+          Navigator.of(context).pop();
+          return;
+        }
         showModalBottomSheet<void>(
           context: context,
           isDismissible: false,
           enableDrag: false,
           builder: (_) => CallEndedSheet(
             session: session,
+            reason: state.endReason,
             onDone: () {
               Navigator.of(context).pop();
               Navigator.of(context).pop();
@@ -128,7 +135,9 @@ class _VideoCallSuccessWidget extends StatelessWidget {
 
     return BlocBuilder<DoctorVideoCallViewModel, VideoCallState>(
       builder: (context, state) {
-        final status = state.remoteUid != null
+        final status = state.phase == CallPhase.ringing
+            ? 'calls.ringing'.tr()
+            : state.remoteUid != null
             ? 'calls.connected'.tr()
             : 'calls.waitingPeer'.tr();
 

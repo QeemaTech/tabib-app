@@ -4,6 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tabib_app/core/app_services/sokect_io_service.dart';
 import 'package:tabib_app/core/base_state/mybloc_observer.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
+import 'package:tabib_app/core/calls/call_background_handler.dart';
+import 'package:tabib_app/core/calls/call_notification_tap_handler.dart';
+import 'package:tabib_app/core/calls/callkit_event_handler.dart';
+import 'package:tabib_app/core/calls/callkit_service.dart';
+import 'package:tabib_app/core/calls/incoming_call_manager.dart';
 import 'package:tabib_app/core/cache_helper/app_local_storage.dart';
 import 'package:tabib_app/core/cache_helper/cached_user_role.dart';
 import 'package:tabib_app/core/cache_helper/local_keys.dart';
@@ -22,9 +29,18 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  // Background/killed: data-only call pushes -> native ringing UI.
+  FirebaseMessaging.onBackgroundMessage(firebaseCallBackgroundHandler);
+  // Killed: Decline on the native ringing UI -> REST reject.
+  unawaited(FlutterCallkitIncoming.onBackgroundMessage(callkitBackgroundHandler));
   await EasyLocalization.ensureInitialized();
   Bloc.observer = MyBlocObserver();
   configureDependencies();
+  // Rings on any screen when a call:incoming arrives (socket/FCM -> bus).
+  getIt<IncomingCallManager>().start();
+  getIt<CallkitEventHandler>().start();
+  // Taps on iOS incoming-call / missed-call notifications.
+  CallNotificationTapHandler.start();
 
   unawaited(() async {
     await LocalNotificationService.initLocalNotification();
@@ -59,6 +75,15 @@ void main() async {
       child: TabibApp(initialAppRoute: initialAppRoute),
     ),
   );
+
+  if (initialAppRoute.route == AppRoutes.mainLayoutView) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // App launched by tapping Accept on the native ringing screen.
+      unawaited(getIt<CallkitEventHandler>().handleLaunchAccept());
+      unawaited(CallNotificationTapHandler.handleInitialMessage());
+      unawaited(CallkitService.ensureFullScreenPermission());
+    });
+  }
 }
 
 Future<InitialAppRoute> initRouteApp() async {

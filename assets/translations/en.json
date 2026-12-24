@@ -585,7 +585,15 @@
     "missingRoom": "Call room is not available",
     "invalidToken": "Invalid call credentials",
     "startVideo": "Start video call",
-    "startVoice": "Start voice call"
+    "startVoice": "Start voice call",
+    "incomingVideo": "Incoming video call",
+    "incomingVoice": "Incoming voice call",
+    "accept": "Accept",
+    "decline": "Decline",
+    "missed": "Missed call",
+    "ringing": "Ringing...",
+    "declined": "Call declined",
+    "noAnswer": "No answer"
   },
   "reservations": {
     "title": "Reservations",

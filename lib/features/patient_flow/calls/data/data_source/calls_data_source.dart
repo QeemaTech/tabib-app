@@ -15,4 +15,10 @@ abstract interface class PatientCallsDataSource {
   });
 
   Future<Result<PatientEndCallResponse>> endCall({required String callId});
+
+  /// Receiver declines a ringing call.
+  Future<Result<PatientEndCallResponse>> rejectCall({required String callId});
+
+  /// Caller hangs up before the receiver answers.
+  Future<Result<PatientEndCallResponse>> cancelCall({required String callId});
 }

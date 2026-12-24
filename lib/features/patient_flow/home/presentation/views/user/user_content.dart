@@ -22,8 +22,7 @@ class UserContent extends StatelessWidget {
     final theme = context.appTheme;
 
     return BlocBuilder<PatientHomeViewModel, PatientHomeState>(
-      buildWhen: (previous, current) =>
-          previous.homeState != current.homeState,
+      buildWhen: (previous, current) => previous.homeState != current.homeState,
       builder: (context, state) {
         final homeState = state.homeState;
 
@@ -67,7 +66,7 @@ class UserContent extends StatelessWidget {
                   Navigator.pushNamed(context, AppRoutes.searchView);
                 },
               ),
-              const MeetingSection(),
+              // const MeetingSection(),
               AutoMovingAdsCarousel(banners: home.banners),
               HeaderSpecial(
                 title: 'home.user.fastSpecializations',
@@ -79,9 +78,7 @@ class UserContent extends StatelessWidget {
                 },
               ),
               ListOfSpecialDoc(specialties: home.specialties),
-              const HeaderSpecial(
-                title: 'home.user.featuredDoctors',
-              ),
+              const HeaderSpecial(title: 'home.user.featuredDoctors'),
               FeaturedDoctorsList(doctors: home.featuredDoctors),
               const SizedBox(),
             ],

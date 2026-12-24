@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:tabib_app/core/localization/fallback_localization_delegates.dart';
 import 'package:tabib_app/core/localization/intl_locale.dart';
+import 'package:tabib_app/core/routes/app_navigator.dart';
 import 'package:tabib_app/core/routes/app_routes.dart';
 import 'package:tabib_app/core/routes/initial_app_route.dart';
 import 'package:tabib_app/core/theme/app_theme/light_theme.dart';
@@ -14,6 +15,8 @@ class TabibApp extends StatelessWidget {
   Widget build(BuildContext context) {
     Intl.defaultLocale = intlLocale(context.locale.languageCode);
     return MaterialApp(
+      navigatorKey: AppNavigator.key,
+      navigatorObservers: [AppNavigator.callRoutes],
       debugShowCheckedModeBanner: false,
       title: 'appTitle'.tr(),
       localizationsDelegates: [

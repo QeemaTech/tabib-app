@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tabib_app/core/app_services/sokect_io_service.dart';
+import 'package:tabib_app/core/calls/callkit_service.dart';
 import 'package:tabib_app/core/base_state/base_state.dart';
 import 'package:tabib_app/core/cache_helper/app_local_storage.dart';
 import 'package:tabib_app/core/cache_helper/cached_user_role.dart';
@@ -220,6 +223,7 @@ class DoctorAuthViewModel extends Cubit<AuthState> {
         value: accessToken,
       );
       SocketIoService(token: accessToken).connect();
+      unawaited(CallkitService.ensureFullScreenPermission());
     }
     if (refreshToken != null && refreshToken.isNotEmpty) {
       await AppLocalStorage.setSecuredString(

@@ -294,6 +294,10 @@ import '../api/api_client.dart' as _i277;
 import '../api/api_module.dart' as _i0;
 import '../app_services/agora_rtc_service.dart' as _i639;
 import '../app_services/image_picker_services.dart' as _i772;
+import '../calls/call_actions.dart' as _i522;
+import '../calls/call_ringtone_service.dart' as _i811;
+import '../calls/callkit_event_handler.dart' as _i698;
+import '../calls/incoming_call_manager.dart' as _i885;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -313,6 +317,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i361.BaseOptions>(() => apiModule.providerOption());
     gh.lazySingleton<_i52.TalkerDioLogger>(() => apiModule.provideLogger());
     gh.lazySingleton<_i639.AgoraRtcService>(() => _i639.AgoraRtcService());
+    gh.lazySingleton<_i811.CallRingtoneService>(
+      () => _i811.CallRingtoneService(),
+    );
     gh.lazySingleton<_i361.Dio>(
       () => apiModule.provideDio(
         gh<_i361.BaseOptions>(),
@@ -538,12 +545,6 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i933.DoctorDashboardRepoImpl(gh<_i374.DoctorDashboardDataSource>()),
     );
-    gh.factory<_i392.PatientVideoCallViewModel>(
-      () => _i392.PatientVideoCallViewModel(
-        callsRepo: gh<_i871.PatientCallsRepo>(),
-        agoraRtcService: gh<_i639.AgoraRtcService>(),
-      ),
-    );
     gh.factory<_i537.DoctorDashboardViewModel>(
       () => _i537.DoctorDashboardViewModel(
         doctorDashboardRepo: gh<_i523.DoctorDashboardRepo>(),
@@ -575,6 +576,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i114.DoctorProfileRepo>(
       () => _i961.DoctorProfileRepoImpl(gh<_i517.DoctorProfileDataSource>()),
     );
+    gh.lazySingleton<_i522.CallActions>(
+      () => _i522.CallActions(
+        gh<_i600.DoctorCallsRepo>(),
+        gh<_i871.PatientCallsRepo>(),
+      ),
+    );
     gh.lazySingleton<_i570.PatientHealthProfileRepo>(
       () => _i947.PatientHealthProfileRepoImpl(
         gh<_i123.PatientHealthProfileDataSource>(),
@@ -594,12 +601,6 @@ extension GetItInjectableX on _i174.GetIt {
         walletRepo: gh<_i882.DoctorWalletRepo>(),
       ),
     );
-    gh.factory<_i323.DoctorVideoCallViewModel>(
-      () => _i323.DoctorVideoCallViewModel(
-        callsRepo: gh<_i600.DoctorCallsRepo>(),
-        agoraRtcService: gh<_i639.AgoraRtcService>(),
-      ),
-    );
     gh.lazySingleton<_i43.DoctorChatRepo>(
       () => _i274.DoctorChatRepoImpl(gh<_i982.DoctorChatDataSource>()),
     );
@@ -616,6 +617,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i48.DoctorScheduleViewModel>(
       () => _i48.DoctorScheduleViewModel(
         doctorScheduleRepo: gh<_i1038.DoctorScheduleRepo>(),
+      ),
+    );
+    gh.lazySingleton<_i885.IncomingCallManager>(
+      () => _i885.IncomingCallManager(
+        gh<_i522.CallActions>(),
+        gh<_i811.CallRingtoneService>(),
       ),
     );
     gh.factory<_i918.SpecialtiesViewModel>(
@@ -638,6 +645,19 @@ extension GetItInjectableX on _i174.GetIt {
         authRepo: gh<_i311.PatientAuthRepo>(),
       ),
     );
+    gh.factory<_i392.PatientVideoCallViewModel>(
+      () => _i392.PatientVideoCallViewModel(
+        callsRepo: gh<_i871.PatientCallsRepo>(),
+        agoraRtcService: gh<_i639.AgoraRtcService>(),
+        callActions: gh<_i522.CallActions>(),
+      ),
+    );
+    gh.lazySingleton<_i698.CallkitEventHandler>(
+      () => _i698.CallkitEventHandler(
+        gh<_i522.CallActions>(),
+        gh<_i885.IncomingCallManager>(),
+      ),
+    );
     gh.factory<_i801.WalletViewModel>(
       () => _i801.WalletViewModel(walletRepo: gh<_i896.PatientWalletRepo>()),
     );
@@ -645,6 +665,13 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i457.DoctorProfileViewModel(
         doctorProfileRepo: gh<_i114.DoctorProfileRepo>(),
         authRepo: gh<_i53.DoctorAuthRepo>(),
+      ),
+    );
+    gh.factory<_i323.DoctorVideoCallViewModel>(
+      () => _i323.DoctorVideoCallViewModel(
+        callsRepo: gh<_i600.DoctorCallsRepo>(),
+        agoraRtcService: gh<_i639.AgoraRtcService>(),
+        callActions: gh<_i522.CallActions>(),
       ),
     );
     gh.factory<_i853.DoctorChatDetailsViewModel>(

@@ -132,8 +132,8 @@ class _LoginViewState extends State<LoginView> {
                             alignment: Alignment.topCenter,
                             child: CustomImageView(
                               imagePath: AssetsManager.logo,
-                            height: 150,
-                            fit: BoxFit.contain,
+                              height: 150,
+                              fit: BoxFit.contain,
                             ),
                           ),
                           const SizedBox(height: 36),
@@ -164,7 +164,7 @@ class _LoginViewState extends State<LoginView> {
                             children: [
                               Expanded(
                                 child: CustomTextFormField(
-                                  validator: AppValidator.phone,
+                                  //     validator: AppValidator.phone,
                                   hintText: "auth.signUp.enterPhone".tr(),
                                   controller: phoneController,
                                   textInputAction: TextInputAction.next,

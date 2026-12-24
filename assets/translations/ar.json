@@ -585,7 +585,15 @@
     "missingRoom": "غرفة المكالمة غير متاحة",
     "invalidToken": "بيانات الاتصال غير صالحة",
     "startVideo": "بدء مكالمة فيديو",
-    "startVoice": "بدء مكالمة صوتية"
+    "startVoice": "بدء مكالمة صوتية",
+    "incomingVideo": "مكالمة فيديو واردة",
+    "incomingVoice": "مكالمة صوتية واردة",
+    "accept": "رد",
+    "decline": "رفض",
+    "missed": "مكالمة فائتة",
+    "ringing": "جارٍ الرنين...",
+    "declined": "تم رفض المكالمة",
+    "noAnswer": "لا يوجد رد"
   },
   "reservations": {
     "title": "الحجوزات",

@@ -178,6 +178,7 @@ class PatientRoutes {
                 appointmentId: args.appointmentId,
                 callType: args.callType,
                 peerName: args.peerName,
+                isIncoming: args.isIncoming,
               ),
             child: const VideoCallView(),
           ),

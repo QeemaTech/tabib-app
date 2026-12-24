@@ -33,4 +33,14 @@ class DoctorCallsDataSourceImpl implements DoctorCallsDataSource {
   Future<Result<DoctorEndCallResponse>> endCall({required String callId}) {
     return executeApi(() => apiClient.endDoctorCall(callId));
   }
+
+  @override
+  Future<Result<DoctorEndCallResponse>> rejectCall({required String callId}) {
+    return executeApi(() => apiClient.rejectDoctorCall(callId));
+  }
+
+  @override
+  Future<Result<DoctorEndCallResponse>> cancelCall({required String callId}) {
+    return executeApi(() => apiClient.cancelDoctorCall(callId));
+  }
 }

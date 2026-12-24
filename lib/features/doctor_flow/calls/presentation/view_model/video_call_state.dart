@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:tabib_app/core/base_state/base_state.dart';
+import 'package:tabib_app/core/calls/models/call_phase.dart';
 import 'package:tabib_app/features/doctor_flow/calls/domain/entities/call_session_entity.dart';
 
 class VideoCallState extends Equatable {
@@ -15,6 +16,12 @@ class VideoCallState extends Equatable {
   final CallSessionEntity? endedSession;
   final String? errorMessage;
 
+  /// connecting → ringing (caller waits) → inCall → ended.
+  final CallPhase phase;
+
+  /// Why it ended (`CallEndReason`). Empty for a normal hang-up.
+  final String endReason;
+
   const VideoCallState({
     this.connectState = const BaseState(requestState: RequestState.init),
     this.callType = 'VIDEO',
@@ -27,6 +34,8 @@ class VideoCallState extends Equatable {
     this.isEnding = false,
     this.endedSession,
     this.errorMessage,
+    this.phase = CallPhase.connecting,
+    this.endReason = CallEndReason.none,
   });
 
   bool get isVideo => callType.toUpperCase() == 'VIDEO';
@@ -45,6 +54,8 @@ class VideoCallState extends Equatable {
     CallSessionEntity? endedSession,
     String? errorMessage,
     bool clearError = false,
+    CallPhase? phase,
+    String? endReason,
   }) {
     return VideoCallState(
       connectState: connectState ?? this.connectState,
@@ -58,6 +69,8 @@ class VideoCallState extends Equatable {
       isEnding: isEnding ?? this.isEnding,
       endedSession: endedSession ?? this.endedSession,
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
+      phase: phase ?? this.phase,
+      endReason: endReason ?? this.endReason,
     );
   }
 
@@ -74,5 +87,7 @@ class VideoCallState extends Equatable {
         isEnding,
         endedSession,
         errorMessage,
+        phase,
+        endReason,
       ];
 }

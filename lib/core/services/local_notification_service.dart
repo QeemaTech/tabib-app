@@ -26,6 +26,11 @@ class LocalNotificationService {
   static final _channelId = "default_notification";
   static final _channelName = "notification";
 
+  /// Must match the server's CALL_ANDROID_CHANNEL_ID. The native ringing
+  /// screen (flutter_callkit_incoming) uses its own channel; this one is for
+  /// any call notification the server sends with a `notification` block.
+  static const incomingCallChannelId = 'tabeeb_incoming_call';
+
   static Future<void> initLocalNotification() async {
     final androidSetting = AndroidInitializationSettings(_largeIcon);
     const iosSetting = DarwinInitializationSettings(
@@ -48,6 +53,20 @@ class LocalNotificationService {
           IOSFlutterLocalNotificationsPlugin
         >()
         ?.requestPermissions(alert: true, badge: true, sound: true);
+
+    await _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.createNotificationChannel(
+          const AndroidNotificationChannel(
+            incomingCallChannelId,
+            'Incoming calls',
+            importance: Importance.max,
+            playSound: true,
+            enableVibration: true,
+          ),
+        );
 
       // await _plugin
       //     .resolvePlatformSpecificImplementation<

@@ -2,11 +2,14 @@ import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
+import 'package:tabib_app/core/calls/call_event_bus.dart';
+import 'package:tabib_app/core/calls/models/call_event.dart';
+import 'package:tabib_app/core/calls/models/call_event_type.dart';
 
 class SocketIoService {
   static const String baseUrl = 'https://tabeeb.nodeteam.site';
 
-  final String token;
+  String token;
   IO.Socket? _socket;
   String? _activeConsultationId;
 
@@ -18,9 +21,16 @@ class SocketIoService {
 
   SocketIoService._internal({required this.token});
 
+  /// Returns the singleton. If it already exists with a different token
+  /// (new login without logout, token refresh), the token is updated so the
+  /// next [connect] uses it.
   factory SocketIoService({required String token}) {
-    _instance ??= SocketIoService._internal(token: token);
-    return _instance!;
+    final existing = _instance;
+    if (existing == null) {
+      return _instance = SocketIoService._internal(token: token);
+    }
+    if (existing.token != token) existing.updateToken(token);
+    return existing;
   }
 
   static SocketIoService get instance {
@@ -45,8 +55,19 @@ class SocketIoService {
   void Function(Map<String, dynamic> payload)? onRead;
   void Function(Map<String, dynamic> payload)? onReadAll;
 
+  /// Opens the connection. Safe to call again: a previous socket is disposed
+  /// first, so listeners are never registered twice (which would deliver every
+  /// event twice).
   void connect() {
     try {
+      final previous = _socket;
+      _socket = null;
+      if (previous != null) {
+        previous.clearListeners();
+        previous.disconnect();
+        previous.dispose();
+      }
+
       _socket = IO.io(
         baseUrl,
         IO.OptionBuilder()
@@ -159,6 +180,28 @@ class SocketIoService {
     socket.on('chat:error', (error) {
       onError?.call(error);
     });
+
+    // Call signals go to CallEventBus, not to callback fields: several screens
+    // listen at once, and clearCallbacks() (chat screens) must not remove them.
+    for (final type in CallEventType.values) {
+      final name = type.socketName;
+      socket.on(name, (data) {
+        if (data is! Map) return;
+        final event = CallEvent.fromSocket(name, data);
+        if (event != null) CallEventBus.instance.add(event);
+      });
+    }
+  }
+
+  /// Receiver declines a ringing call. Also call the REST fallback
+  /// (`CallActions.rejectCall`): this emit is lost if the socket is down.
+  void rejectCall(String callId) {
+    _emit('call:reject', {'callId': callId});
+  }
+
+  /// Caller hangs up before an answer. Never use [rejectCall] for the caller.
+  void cancelCall(String callId) {
+    _emit('call:cancel', {'callId': callId});
   }
 
   void joinChat(String consultationId) {
@@ -212,6 +255,7 @@ class SocketIoService {
   }
 
   void updateToken(String newToken) {
+    token = newToken;
     _socket?.auth = {'token': newToken};
   }
 

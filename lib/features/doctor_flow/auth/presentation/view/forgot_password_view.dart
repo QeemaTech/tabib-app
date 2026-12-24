@@ -140,7 +140,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                           children: [
                             Expanded(
                               child: CustomTextFormField(
-                                validator: AppValidator.phone,
+                                // validator: AppValidator.phone,
                                 hintText: 'auth.signUp.enterPhone'.tr(),
                                 controller: phoneController,
                                 padding: const EdgeInsets.only(

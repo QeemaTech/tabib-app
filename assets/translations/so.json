@@ -585,7 +585,15 @@
     "missingRoom": "Qolka wicitaanka lama heli karo",
     "invalidToken": "Xogta wicitaanku sax ma aha",
     "startVideo": "Bilow wicitaan muuqaal",
-    "startVoice": "Bilow wicitaan cod"
+    "startVoice": "Bilow wicitaan cod",
+    "incomingVideo": "Wicitaan muuqaal ah oo soo galaya",
+    "incomingVoice": "Wicitaan cod ah oo soo galaya",
+    "accept": "Qaado",
+    "decline": "Diid",
+    "missed": "Wicitaan lumay",
+    "ringing": "Wuu dhacayaa...",
+    "declined": "Wicitaanka waa la diiday",
+    "noAnswer": "Jawaab ma jirto"
   },
   "reservations": {
     "title": "Ballamaha",

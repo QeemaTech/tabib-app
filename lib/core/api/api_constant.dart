@@ -83,8 +83,10 @@ class EndPoint {
   static const String agoraToken = "/agora/token";
   static const String startCall = "/calls/appointment/{appointmentId}/start";
   static const String endCall = "/calls/{callId}/end";
+  static const String rejectCall = "/calls/{callId}/reject";
+  static const String cancelCall = "/calls/{callId}/cancel";
   static const String registerDevice = "/auth/register-device";
-  static const String unregisterDevice = "auth/register-device";
+  static const String unregisterDevice = "/auth/register-device";
   static const String patientNotifications = "/patient/notifications";
   static const String patientNotificationsReadAll =
       "/patient/notifications/read-all";
